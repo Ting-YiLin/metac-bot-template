@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-11-28T17:50:28.900410+00:00",
+  "checked_at_utc": "2026-11-28T18:49:27.549385+00:00",
   "tournament": "bot-testing-area",
   "open_questions_seen": 10,
   "eligible_unforecasted": 0,
   "excluded_or_forecasted": 10,
   "items": [],
   "scope": "READ_ONLY_QUESTION_FEED_NO_FORECAST_NO_SUBMISSION",
-  "refresh_request_id": "req-20261128T175002Z-e75c65409c",
+  "refresh_request_id": "req-20261128T184907Z-fut6gmku6u",
   "refresh_trigger": "GPT_REQUEST",
-  "refresh_run_id": "46172583715",
-  "refresh_trigger_commit": "e8aa52330980718df8002d7dd38c93c75f960bc0",
-  "refresh_completed_at_utc": "2026-11-28T17:50:33.201226+00:00",
+  "refresh_run_id": "46177900341",
+  "refresh_trigger_commit": "572f27cac22bcc6884226592c1c43bcb7d005306",
+  "refresh_completed_at_utc": "2026-11-28T18:49:32.185599+00:00",
   "refresh_status": "COMPLETE"
 }
