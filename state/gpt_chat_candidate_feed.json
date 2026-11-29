@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-11-29T08:40:11.069739+00:00",
+  "checked_at_utc": "2026-11-29T17:43:29.398794+00:00",
   "tournament": "bot-testing-area",
   "open_questions_seen": 10,
   "eligible_unforecasted": 0,
@@ -9,8 +9,8 @@
   "scope": "READ_ONLY_QUESTION_FEED_NO_FORECAST_NO_SUBMISSION",
   "refresh_request_id": null,
   "refresh_trigger": "schedule",
-  "refresh_run_id": "46243668192",
+  "refresh_run_id": "46291152825",
   "refresh_trigger_commit": "23eefd3411508e2ae045374456321e5bbcd9d56b",
-  "refresh_completed_at_utc": "2026-11-29T08:40:15.821063+00:00",
+  "refresh_completed_at_utc": "2026-11-29T17:43:34.481748+00:00",
   "refresh_status": "COMPLETE"
 }
