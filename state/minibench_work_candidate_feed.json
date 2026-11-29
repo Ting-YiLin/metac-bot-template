@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "AUTHENTICATED_OPEN_SLICE_ONLY_READ_ONLY_NO_SUBMISSION",
   "tournament_requested": "minibench",
-  "checked_at_utc": "2026-11-29T12:03:24.652917+00:00",
+  "checked_at_utc": "2026-11-29T13:00:29.496315+00:00",
   "complete_60_question_census": false,
   "bot_account_tournament_admission_verified": false,
   "api_open_rows": 0,
@@ -12,10 +12,10 @@
   "counts": {},
   "items": [],
   "truncated": false,
-  "refresh_run_id": "46260257631",
-  "refresh_request_id": "req-20261129T120304Z-a91f6c2d",
+  "refresh_run_id": "46265146612",
+  "refresh_request_id": "req-20261129T130007Z-6f3b9c21",
   "refresh_trigger": "WORK_REQUEST",
-  "published_at_utc": "2026-11-29T12:03:45.744293+00:00",
-  "freshness_expires_utc": "2026-11-29T12:23:45.744293+00:00",
+  "published_at_utc": "2026-11-29T13:00:50.471969+00:00",
+  "freshness_expires_utc": "2026-11-29T13:20:50.471969+00:00",
   "is_live_tournament_submission_authorized": false
 }
