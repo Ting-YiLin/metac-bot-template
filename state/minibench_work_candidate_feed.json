@@ -2,47 +2,21 @@
   "schema_version": 1,
   "scope": "AUTHENTICATED_OPEN_SLICE_ONLY_READ_ONLY_NO_SUBMISSION",
   "tournament_requested": "minibench",
-  "checked_at_utc": "2026-11-30T18:02:03.984671+00:00",
+  "checked_at_utc": "2026-11-30T20:03:26.965616+00:00",
   "complete_60_question_census": false,
   "bot_account_tournament_admission_verified": false,
-  "api_open_rows": 2,
-  "eligible_after_status_and_deadline_check": 2,
-  "supported_binary": 0,
-  "supported_all_formats": 2,
+  "api_open_rows": 14,
+  "eligible_after_status_and_deadline_check": 13,
+  "supported_binary": 4,
+  "supported_all_formats": 13,
   "counts": {
-    "api_rows": 2,
-    "eligible_NumericQuestion": 2
+    "api_rows": 14,
+    "eligible_NumericQuestion": 6,
+    "eligible_DiscreteQuestion": 3,
+    "eligible_BinaryQuestion": 4,
+    "already_forecasted": 1
   },
   "items": [
-    {
-      "post_id": 46832,
-      "question_id": 47090,
-      "question_type": "NumericQuestion",
-      "format_context": {
-        "question_type": "NumericQuestion",
-        "lower_bound": 5.0,
-        "upper_bound": 5.8,
-        "open_lower_bound": true,
-        "open_upper_bound": true,
-        "zero_point": null,
-        "cdf_size": 201,
-        "recommended_quantile_levels": [
-          10,
-          20,
-          40,
-          60,
-          80,
-          90
-        ]
-      },
-      "close_time_utc": "2026-11-30T20:48:26+00:00",
-      "question_text": "What will the high yield be at the U.S. Treasury's 30-year bond reopening auction on December 10, 2026?",
-      "background_info": "The U.S. Treasury auctions 30-year bonds every month, with quarterly new issues (February, May, August, November) and reopenings of the most recent issue in the other months. The December 2026 sale is a reopening: per the Treasury's Tentative Auction Schedule (https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.pdf), the 30-Year BOND reopening is announced Thursday, December 3, 2026, auctioned Thursday, December 10, 2026, and settles Tuesday, December 15, 2026. It reopens the 5.375% bond maturing November 15, 2056 (CUSIP 912810UY2), which Treasury sold as a new issue on November 12, 2026. Offering size will be announced on December 3; the November new issue was $25bn and the two prior 30-year reopenings (September and October) were $22bn each.\n\nRecent 30-year auction results (TreasuryDirect): Nov 12, 2026 — 5.441% high yield, 5.375% coupon, $25bn, bid-to-cover 2.36 (lowest at a 30-year since June), indirect bidders 68.1%, dealers 11.4%; Oct 8, 2026 — 5.618% (a soft print, 2.54 bid-to-cover); Sep 10, 2026 — 5.308% (2.61); Aug 13, 2026 — 5.216% (2.39); Jul 9, 2026 — 5.058%; Jun 15, 2026 — 5.020%. The 2026 range of 30-year auction high yields is therefore roughly 5.02%–5.62%, and bid-to-cover has run about 2.30–2.66.\n\nSecondary-market context: the Daily Treasury Par Yield Curve put the 30-year at 5.33% on November 27, 2026 (up 9bp on the day), with the 20-year at 5.36% and the 10-year at 4.94%; on November 30 the 30-year traded around 5.30–5.31%. A 30-year auction typically clears within a few basis points of the prevailing when-issued yield — in November the auction stopped at 5.441% against a market yield of about 5.437% at the time, i.e. a marginal tail; in October the sale tailed more visibly.\n\nMacro backdrop: the federal funds target range is 3.75%–4.00% and markets price roughly a 96% chance of a 25bp hike at the December 8–9, 2026 FOMC meeting, which concludes with a Summary of Economic Projections the day before the auction. The November jobs report is due December 4 and November CPI is released at 08:30 ET on December 10 — the morning of the auction, which closes at 13:00 ET. Auction results are posted on TreasuryDirect within minutes of the 13:00 ET close.\n\nA forecaster's answer is essentially the when-issued yield for this bond at 13:00 ET on December 10, adjusted for the typical tail or stop-through at 30-year auctions: hotter CPI or hawkish Fed signalling pushes the clearing yield up, softer inflation or strong long-end demand (pensions, foreign official buyers) pulls it down.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "resolution_criteria": "This question resolves to the high yield reported by the U.S. Treasury for the 30-Year bond reopening auction scheduled for December 10, 2026 (a reopening of the 5.375% bond maturing November 15, 2056), or for that same auction if it is rescheduled to a date on or before December 12, 2026, as shown for that auction on TreasuryDirect's Auction Results page: https://www.treasurydirect.gov/auctions/auction-results/. The high yield is the highest yield accepted among competitive bids, as published by Treasury in percent; for scale, a published high yield of 5.441% resolves as 5.441. If the auction is not held by December 12, 2026 (UTC), the question is annulled. If TreasuryDirect's Auction Results page is unavailable, the Treasury's official auction results release for that auction, or [credible sources](https://www.metaculus.com/faq/#definitions) reporting the same figure, will be used.",
-      "fine_print": "The resolving figure is the auction's high yield only — not the security's interest rate (coupon), the median yield, or the secondary-market 30-year Treasury yield on the day of the auction.",
-      "url": "https://www.metaculus.com/questions/46832",
-      "supported_by_current_validator": true
-    },
     {
       "post_id": 46833,
       "question_id": 47091,
@@ -71,13 +45,305 @@
       "fine_print": "If Alanchand quotes the dollar on 10 December 2026 in new rials or any other rescaled unit rather than in existing rials — for example because the zero-removal law passed in 2025 has been applied to market quotes — the question is annulled. Continued quotation in existing rials is unaffected by that law.",
       "url": "https://www.metaculus.com/questions/46833",
       "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46834,
+      "question_id": 47092,
+      "question_type": "DiscreteQuestion",
+      "format_context": {
+        "question_type": "DiscreteQuestion",
+        "lower_bound": -0.5,
+        "upper_bound": 50.5,
+        "open_lower_bound": false,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 52,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T21:03:25+00:00",
+      "question_text": "How many Russian attacks will Ukraine's General Staff report in total in the Kostiantynivka sector for 10–11 December 2026?",
+      "background_info": "As of 30 November 2026 there is no ceasefire of any kind in or around Kostiantynivka (Donetsk Oblast), and no humanitarian evacuation mission is under way there. Russian President Vladimir Putin proposed on 12 November 2026 — during talks in Moscow with US envoys Steve Witkoff and Jared Kushner — a \"humanitarian mission\" and temporary local ceasefire in Kostiantynivka, asserting that Russia controls the city, that 400–500 civilians remain, and that roughly five days would be needed to clear access roads and demine. Ukraine rejects the claim that Russia controls the city, and President Volodymyr Zelensky called the proposal a device to get Ukrainian forces to leave so that Russia could occupy the whole city; his office warned it could be used as cover to move troops and equipment in. The Ukrainian Ombudsman's Office said on 13 November that, unlike the late-October Oleshky operation in Kherson Oblast (a local ceasefire from 27 October to 1 November 2026 that allowed several hundred civilians to leave), no humanitarian mission from Kostiantynivka was being planned. The Kremlin has kept the proposal alive without Ukrainian agreement: spokesperson Dmitry Peskov said on 23 November that Moscow was still waiting for an official Ukrainian response and that the proposal remained relevant, and Foreign Minister Sergei Lavrov reiterated the initiative on 30 November. Kyiv has instead counter-proposed humanitarian operations in a long list of other settlements. ISW assesses that a ceasefire in Kostiantynivka is currently infeasible because Russia does not control the city and the front line there is not stable, and that Russia would likely use any pause to reinforce for further attacks ([ISW, 23 November 2026](https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-november-23-2026/)).\n\nOn the ground the sector remains one of the war's most active. The General Staff's morning updates reported the following daily Russian attack counts for the Kostiantynivka sector in November 2026: 24 (update of 3 November), 13 (13 November), 16 (19 November), 14 (27 November), 12 (28 and 29 November) and 15 (30 November), against 124–211 total frontline clashes per day ([example](https://www.ukrinform.net/rubric-ato/4189934-war-update-145-clashes-on-front-line-over-past-day-heaviest-fighting-in-pokrovsk-sector.html), [example](https://www.ukrinform.net/rubric-ato/4189484-war-update-146-clashes-over-past-day-heaviest-fighting-on-kostiantynivka-huliaipole-axes.html)). Because no pause exists today, this published count is the clearest public daily indicator of whether any de facto local ceasefire takes hold around Kostiantynivka: continued double-digit attack counts mean none has, while a figure near zero would mean one has. Summing the two most recent complete days (10–11 December) is used rather than a single day so that a multi-day assessment of Russian assault tempo, unit rotations, weather and ISW reporting matters more than one day's noise.\n\nUkraine's General Staff publishes an operational update each morning (as of 08:00 Kyiv time) with a per-sector breakdown, which Ukrinform republishes in English daily on its war-news feed, e.g. [War update: 131 clashes, most in Kostiantynivka sector](https://www.ukrinform.net/rubric-ato/4189707-ukraine-reports-131-frontline-clashes-in-24-hours-most-in-kostiantynivka-sector.html).\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the sum of the Russian attack counts reported for the Kostiantynivka sector in the two Ukrainian General Staff operational updates covering (a) the 24 hours ending 08:00 Kyiv time on 11 December 2026 and (b) the 24 hours ending 08:00 Kyiv time on 12 December 2026, as reported in English in [Ukrinform's daily war update](https://www.ukrinform.net/rubric-ato). For example, updates stating \"In the Kostiantynivka sector, 15 Russian attacks were recorded\" (covering 10 December) and \"...13 Russian attacks...\" (covering 11 December) resolve as 28. The value taken from each update is the single integer that update states for that sector; assaults described separately as still ongoing are not added to it. If an update states that no Russian offensive or assault actions occurred in the Kostiantynivka sector, that day counts as 0; if a Ukrinform article carries no figure for the sector, the figure in the General Staff's own 08:00 operational update for that day, as reported by [credible sources](https://www.metaculus.com/faq/#definitions), is used. If no figure can be established for one of the two days, the question is annulled.",
+      "fine_print": "\"Kostiantynivka sector\" and \"Kostiantynivka axis\" denote the same General Staff reporting grouping; a figure labelled with either name counts, and the two days are summed with that single figure per day. If before resolution the General Staff merges the Kostiantynivka sector into another sector (e.g. Kramatorsk) or ceases to report it as a separate grouping, the question is annulled.",
+      "url": "https://www.metaculus.com/questions/46834",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46835,
+      "question_id": 47093,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 650.0,
+        "upper_bound": 1150.0,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T21:19:42+00:00",
+      "question_text": "How many cumulative suspected meningitis cases in Gaza since 1 October 2026 will OCHA's most recent situation report published before 12 December 2026 report?",
+      "background_info": "Gaza's meningitis outbreak escalated sharply in the final two months of 2026. On 24 November 2026 the Ministry of Health declared an epidemic alert: Nidal Ghneim, deputy director-general for primary care, told a press conference at Al-Shifa Medical Complex that 272 meningitis cases were recorded in October — more than eight times the usual 30–50 per month — and that bacterial cases had risen from 10–20 per month to 108 in October, with another 100 since 1 November. He said 15 people had died of meningitis since the start of 2026, including five in August, September and October, and that enterovirus had been identified as the cause of the viral cases ([Palestinian Information Center](https://english.palinfo.com/news/2026/11/24/374281/), [Al Jazeera](https://www.aljazeera.com/news/2026/11/24/israeli-air-strikes-in-gaza-kill-7-as-doctors-warn-of-meningitis-outbreak)).\n\nWHO, briefing the same day in Geneva, reported more than 533 cases and four deaths since mid-October, with children under one accounting for 71% of cases (newborns 13%) and limited laboratory capacity hampering efforts to separate viral from bacterial cases ([UN Geneva](https://www.ungeneva.org/en/news-media/press-briefing/2026/11/un-geneva-press-briefing-4)).\n\nThe metric this question tracks comes from WHO's Early Warning, Alert and Response System (EWARS), as compiled in OCHA's Humanitarian Situation Report. OCHA's report dated 26 November 2026 (published the same day) states: \"692 suspected meningitis cases reported between 1 October and 23 November, predominantly among infants under one year of age\", comprising 476 suspected viral and 216 suspected bacterial cases. It notes that October alone saw 272 suspected viral cases, more than five times the February–March monthly average of 45–50, alongside 108 suspected bacterial cases against roughly 17 per month earlier in the year ([OCHA oPt](https://www.ochaopt.org/content/humanitarian-situation-report-26-november-2026)).\n\nThe implied rate is roughly 12–14 new suspected cases per day: 380 cases in October (12.3/day) and 312 between 1 and 23 November (13.6/day). OCHA's recent reports have appeared roughly weekly and typically carry EWARS data a few days older than the report date (report dated 26 November, data to 23 November; report dated 18 November, published 20 November; report dated 5 November, published 6 November). Extrapolating ~13 cases/day from the 23 November total implies roughly 780–800 cases in a report dated about 3 December, and roughly 870–900 in a report dated about 10 December — so both the publication timing of the next report and the accrual rate matter for the resolution value.\n\nFor scale, WHO reported 1,862 suspected meningitis cases and 21 deaths in Gaza for the whole of 2025, so the current rate is far above the recent norm.\n\nDeath reporting is less regular than case reporting: the Ministry's 15-death figure came at an occasional press conference, and WHO's death figure (\"four deaths since mid-October\") covers a different period, so the two are not comparable. As of 30 November 2026 the highest cumulative 2026 death toll reported was 15, and the highest reported suspected-case count was 692, covering 1 October to 23 November.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the number of suspected meningitis cases in the Gaza Strip reported for the period beginning 1 October 2026 in the most recent Humanitarian Situation Report published by UN OCHA's occupied Palestinian territory office (reports are listed at https://www.ochaopt.org/publications/situation-reports) before 12 December 2026, 00:00 UTC, that states such a figure. The number used is the cumulative suspected-case count that report gives for the period from 1 October 2026 up to its own latest data date — for example, the report dated 26 November 2026 states \"692 suspected meningitis cases reported between 1 October and 23 November\". For illustration, a report stating 880 suspected cases would resolve as 880. If no OCHA oPt Humanitarian Situation Report published before that deadline states such a figure, the question is annulled.",
+      "fine_print": "If a report provides only separate suspected viral and suspected bacterial figures, their sum is used.",
+      "url": "https://www.metaculus.com/questions/46835",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46836,
+      "question_id": 47094,
+      "question_type": "BinaryQuestion",
+      "format_context": {
+        "question_type": "BinaryQuestion"
+      },
+      "close_time_utc": "2026-11-30T21:23:01+00:00",
+      "question_text": "Will any of SCB's headline November 2026 CPIF or CPIF-XE figures differ from the 4 December flash estimate?",
+      "background_info": "Statistics Sweden (SCB) publishes its Consumer Price Index (CPI) in two steps each month. Since 2024 it has published a CPI flash estimate (\"Snabb-KPI\") five working days before the regular release. The flash gives preliminary 12-month and 1-month changes for CPI, CPIF (CPI with a fixed interest rate) and CPIF-XE (CPIF excluding energy) at the total level, plus, since March 2026, preliminary CPIF changes for five special aggregates; CPIF is the measure the Riksbank targets at 2 percent. (https://www.scb.se/en/finding-statistics/statistics-by-subject-area/prices-and-economic-trends/price-statistics/consumer-price-index-cpi/produktrelaterat/more-information/cpi-flash-estimate)\n\nSCB's publishing calendar lists the November 2026 flash estimate on 4 December 2026 and the regular November 2026 CPI/CPIF release on 11 December 2026, both at 08:00 CET (07:00 UTC) (https://www.scb.se/en/finding-statistics/publishing-calendar?prodKod=PR0101). The 11 December release will be the last inflation reading before the Riksbank's policy decision on 16 December 2026.\n\nLatest data (October 2026, final release of 12 November 2026): CPI inflation 0.9 percent (monthly change 0.0 percent), CPIF 1.1 percent, CPIF-XE 0.1 percent; indices 125.97 (CPI), 124.53 (CPIF) and 122.96 (CPIF-XE), 2020=100. CPIF was 1.5 percent and CPIF-XE 0.5 percent in September 2026; CPIF was 0.7 percent and CPIF-XE 0.6 percent in July 2026. Recent prints have been driven by large energy swings (fuel +25.2 percent year on year and electricity +14.3 percent in October), food (-7.0 percent year on year in October) and seasonal items (package holidays -10.8 percent month on month in October). (https://www.scb.se/en/finding-statistics/statistics-by-subject-area/prices-and-economic-trends/price-statistics/consumer-price-index-cpi/pong/statistical-news/consumer-price-index-cpi-october-2026)\n\nSCB states that, measured as mean absolute error, the flash estimate deviates from the regular publication by about one hundredth of a percentage point, with individual months deviating more; preliminary figures for clothing and footwear and for recreation, sport and culture are expected to deviate somewhat more than other groups (https://www.scb.se/pressmeddelande/fler-detaljer-om-inflationen-slapps-i-snabb-kpi). In practice the printed headline figures have usually been confirmed: in October 2026 all three annual rates in the final release matched the flash, and in July 2026 both the CPI annual rate (0.2 percent) and the CPI monthly change (-0.3 percent) matched. Small revisions of the November data can nevertheless move a published one-decimal figure, particularly when the preliminary figure sits close to a rounding boundary; monthly changes are especially exposed, since the final release republishes them from reviewed microdata. SCB also publishes the flash figures to two decimals in its Statistical Database table \"CPI flash estimate: preliminary changes in CPI, CPIF and CPIF-XE\" (linked from the CPI statistics page above), which helps indicate how close each preliminary figure sits to the boundary at which the printed one-decimal value would change.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "Resolution is based on Statistics Sweden's (SCB) two statistical news releases for November 2026, both accessible from SCB's CPI statistics page (https://www.scb.se/en/finding-statistics/statistics-by-subject-area/prices-and-economic-trends/price-statistics/consumer-price-index-cpi): the CPI flash estimate published on 4 December 2026 and the regular CPI release published on 11 December 2026. Four figures are compared, all for reference month November 2026: the 12-month change in CPIF, the 1-month change in CPIF, the 12-month change in CPIF-XE, and the 1-month change in CPIF-XE, as stated in each of the two releases. The question resolves YES if at least one of these four figures is not identical across the two releases, and NO if all four are identical.",
+      "fine_print": "Only figures for the November 2026 reference month are compared; figures for earlier months that appear in either release are disregarded. A figure stated in a release's accompanying table (\"Index, monthly and 12-month change for the CPI, the CPIF, and the CPIF-XE\") counts as stated in that release. SCB publishes English and Swedish versions of each release; if a figure differs between them, the Swedish version governs. If SCB does not publish a flash estimate for November 2026 (i.e. no 4 December 2026 release), the question is annulled.",
+      "url": "https://www.metaculus.com/questions/46836",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46837,
+      "question_id": 47095,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 100.0,
+        "upper_bound": 400.0,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T21:29:08+00:00",
+      "question_text": "What will the U.S. federal budget deficit for November 2026 be, as reported in the Monthly Treasury Statement (in billions of dollars)?",
+      "background_info": "The Monthly Treasury Statement (MTS) is the U.S. Treasury's monthly report on federal receipts, outlays and the deficit/surplus on a cash (unified budget) basis. It is published by the Bureau of the Fiscal Service on roughly the eighth business day after month-end at 2:00 p.m. ET, and it is not seasonally adjusted, so month-to-month movements are dominated by payment calendars and tax deadlines. The November 2026 edition is scheduled for release at 2:00 p.m. EST on Thursday, December 10, 2026, per the release schedule printed in the October 2026 statement.\n\nFiscal year 2027 began on October 1, 2026. Its first month, October 2026 (released November 12), showed receipts of $368.9bn, outlays of $773.0bn and a deficit of $404.1bn — 42.1% above October 2025's $284.3bn and the largest October deficit in at least a decade. CBO's advance estimate (November 9) was $409bn, and the Bipartisan Policy Center put the October deficit $131bn above a year earlier after adjusting for timing shifts.\n\nReceipts fell 8.8% year-over-year, and two lines explain nearly all of it: non-withheld individual income tax payments fell $29.0bn ($50.5bn vs $79.5bn) and net customs duties fell 39% to $19.2bn (gross collections of $26.0bn against $6.7bn of refunds, versus $1.7bn of refunds a year earlier), reflecting a February 2026 Supreme Court decision against certain tariffs imposed in 2025 and the refunds that followed. Withheld individual income tax was roughly flat ($156.4bn vs $155.9bn) and payroll taxes rose 3.9%.\n\nOutlays rose 12.2% year-over-year: Medicare $170.0bn (+12.9%), Social Security $142.7bn (+6.4%), national defense $128.9bn (+29.0%) and net interest $103.1bn (+13.4%).\n\nThe year-ago comparison is November 2025, when receipts were $336.0bn, outlays $509.3bn and the deficit $173.3bn — an unusually small November. November 1, 2025 fell on a Saturday, so November 1 benefit payments were made on October 31, 2025; December 1, 2025 was a Monday, so December 1 payments stayed in December. By contrast, December 1, 2024 was a Sunday, which pulled December payments into November 2024 (a $366.8bn deficit) and left December 2024 at only $86.7bn. November 2026's calendar resembles November 2025's: November 1, 2026 was a Sunday (payments were made Friday, October 30 and counted in October), and December 1, 2026 is a Tuesday (payments stay in December). Recent November deficits: 2021 $193bn, 2022 $248bn, 2023 $317bn, 2024 $366.8bn, 2025 $173.3bn.\n\nFY2026 as a whole ended with receipts of $5.403tn, outlays of $7.396tn and a deficit of $1.993tn. For FY2027, CBO projects a $1.887tn deficit (February 2026 baseline), OMB $2.172tn (April 2026), and the median primary dealer $2.056tn (October 2026 Treasury survey).\n\nTreasury's Daily Treasury Statement publishes November cash flows in early December, and CBO's Monthly Budget Review normally previews the month a day or two before the MTS. Those are estimates, and the historical gaps indicate how much uncertainty survives once the daily data are in: for October 2026 the DTS-derived estimates ($409bn) landed about $5bn above Treasury's final $404.1bn, while CBO's advance figure for November 2025 was $155bn against a final $173.3bn. Only the MTS figure resolves this question.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the size of the U.S. federal budget deficit for November 2026 as reported in the Monthly Treasury Statement (MTS) for November 2026, scheduled for release at 2:00 p.m. EST on December 10, 2026 and accessible via https://fiscal.treasury.gov/reports-statements/mts/ and https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/. The resolving figure is the \"Total Surplus (+) or Deficit (-)\" value shown for November of fiscal year 2027 in Table 1 of that statement (reported there in millions of dollars), converted to billions by dividing by 1,000 and expressed as the size of the deficit — so a table value of -243,517 resolves as 243.517, and a surplus would resolve as a negative number. Third-party estimates of the November deficit, including CBO's Monthly Budget Review and the Bipartisan Policy Center's Deficit Tracker, are not used.",
+      "fine_print": "If Treasury publishes a corrected or revised November 2026 statement, the most recent figure published as of December 12, 2026 is used. If the statement is unavailable at the URLs above, the figure as reported by [credible sources](https://www.metaculus.com/faq/#definitions) is used; if its release is delayed, resolution waits until it is published.",
+      "url": "https://www.metaculus.com/questions/46837",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46838,
+      "question_id": 47096,
+      "question_type": "DiscreteQuestion",
+      "format_context": {
+        "question_type": "DiscreteQuestion",
+        "lower_bound": 1.2950000000000002,
+        "upper_bound": 3.005,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 172,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T21:37:45+00:00",
+      "question_text": "What will be the overall bid-to-cover ratio of Spain's Bonos y Obligaciones auction on 10 December 2026?",
+      "background_info": "Spain's Tesoro Público (Directorate-General for the Treasury, Ministry of Economy, Trade and Business) funds the state through regular auctions of Letras del Tesoro (3/6/9/12-month bills) and Bonos y Obligaciones del Estado (medium- and long-term bonds). According to the Treasury's [official 2026 auction calendar](https://www.tesoro.es/deuda-publica/subastas/calendario), a Bonos y Obligaciones del Estado auction is scheduled for Thursday 10 December 2026 (retail online bid deadline 9 December; settlement 14 December), with the last auction of the year following on 17 December.\n\nIn a Bonos y Obligaciones auction the Treasury sells several references (\"lines\") simultaneously and announces a target issuance range beforehand. Results - nominal amounts requested and allotted for each line, marginal and average yields, and the per-line coverage ratio (\"ratio de cobertura\", i.e. amount requested divided by amount allotted) - are published the same morning by the Tesoro and the Banco de España. Higher coverage signals stronger investor demand.\n\nRecent Bonos y Obligaciones auctions have been covered roughly 1.6x-2.3x in aggregate. On 15 October 2026 the Treasury allotted EUR 5,435.3 million against EUR 11,383.1 million of bids (aggregate bid-to-cover about 2.09), with 3-year Bonos at 2.07 and 5-year Bonos at 1.94. Coverage weakened in early autumn: individual Obligación lines in the 1 October auction carried ratios of 1.64 and 1.73, and in the 5 November auction 1.70 and 1.82. The most recent comparable operation, on 19 November 2026, allotted EUR 5,432.8 million against close to EUR 12,000 million of demand (aggregate about 2.21), at marginal yields of 3.486% (5-year Bono), 3.770% (new 7-year Obligación) and 3.850% (10-year Obligación). Those two aggregates (2.09 and about 2.21) are computed as total nominal requested divided by total nominal allotted in the first round only - the same basis used to resolve this question.\n\nThe macro backdrop is unusual: Spain's flash November 2026 CPI came in at 4.1% year-on-year (down from 4.9% in October), with core inflation at 2.6%, per the [INE flash release](https://www.ine.es/dyngs/Prensa/adIPC1126.htm), and Spanish medium- and long-term yields sit at or above roughly 3.4%-3.9% across 5- to 15-year maturities. Auction coverage depends on which references are offered (new benchmarks typically draw extra demand), the yields on offer relative to the secondary market, dealer inventories and balance-sheet capacity, coupon and redemption flows, and year-end liquidity conditions.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the overall bid-to-cover ratio of the nominal Bonos y Obligaciones del Estado auction held by Spain's Tesoro Público on 10 December 2026, computed from the results published on the Tesoro's [Bonos del Estado](https://www.tesoro.es/deuda-publica/subastas/resultado-ultimas-subastas/bonos-del-estado) and [Obligaciones del Estado](https://www.tesoro.es/deuda-publica/subastas/resultado-ultimas-subastas/obligaciones-del-estado) results pages.\n\nThe resolved value is the sum of the \"Nominal solicitado\" (\"Importe nominal solicitado\") figures, in millions of euros, across every nominal line auctioned that day, divided by the sum of the corresponding \"Nominal adjudicado\" figures, excluding any second-round (\"2ª vuelta\") allotments. Inflation-linked (\"€i\") references are excluded from both sums, including if any are sold on 10 December 2026. For example, if the auctioned lines together requested €11,000 million and €5,200 million was allotted in total, the question resolves to 2.12.\n\nIf no Bonos y Obligaciones del Estado auction takes place on 10 December 2026, the question is annulled. If the Tesoro results pages are unavailable, the Banco de España's published auction results, the corresponding resolution in the Boletín Oficial del Estado, or [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
+      "fine_print": "Lines are the individual securities auctioned (specific coupon/maturity references, e.g. a 5-year Bono or a 10-year Obligación), each of which appears once across the two Tesoro results pages. The per-line \"Ratio de cobertura\" values published by the Tesoro are not averaged or otherwise combined: the resolved value is computed only from the summed nominal amounts described above.",
+      "url": "https://www.metaculus.com/questions/46838",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46839,
+      "question_id": 47097,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 3150.0,
+        "upper_bound": 3400.0,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T21:50:05+00:00",
+      "question_text": "What will be the highest report number in the IACR ePrint 2026 archive published before December 11, 2026?",
+      "background_info": "The Cryptology ePrint Archive (https://eprint.iacr.org/) is the IACR's preprint server for cryptology research. Papers are numbered sequentially within each calendar year (2026/1, 2026/2, ...) in submission order, so the top of the numbering is an approximately real-time measure of new cryptology preprints. Each report page shows a \"received\" date (submission) and an \"approved\" date (publication); approval typically follows receipt by 0-3 days (e.g., 2026/3027 was received 2026-11-24 and approved 2026-11-27; 2026/3080 received 2026-11-27, approved 2026-11-29).\n\nStatus as of November 30, 2026: the 2026 series has reached 2026/3090, the most recent report (approved 2026-11-29, received 2026-11-28). The 2026 listing page (https://eprint.iacr.org/curr/) currently reports 3,086 entries, a little below the top number because the series has gaps (for instance, 2026/3010 is absent). 2026/3100 has not yet been assigned.\n\nRecent pace, by received date: 2026/2766 on November 4; 2026/3000 on November 23; 2026/3027 on November 24; 2026/3060 on November 26; 2026/3080 on November 27; 2026/3090 on November 28. That is roughly 12 new reports per day over November 4-23, accelerating to roughly 18 per day over November 23-28. Posting continues through the weekend (2026/3090 was approved on Sunday, November 29). Late November and early December are typically the busiest stretch of the ePrint year, ahead of the holiday slowdown in the second half of December; December 10, 2026 falls on a Thursday.\n\nWith the question's cutoff at December 10, 2026, the horizon from the current front of the archive is 11 days. Sustaining the recent pace of about 18 reports per day would leave the answer near 3,290; reverting to the mid-November pace of about 12 per day would leave it near 3,220; a pace of 14-16 per day implies roughly 3,245-3,265.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "Resolution uses the IACR Cryptology ePrint Archive: the 2026 listing at https://eprint.iacr.org/curr/ and individual report pages such as https://eprint.iacr.org/2026/3090. This question resolves to the highest report number N (the N in 2026/N) among reports whose publication date is before December 11, 2026 (i.e., on or before December 10, 2026), reported as the number itself: if the last 2026 report published on or before December 10, 2026 is 2026/3283, the question resolves to 3283. A report's publication date is the calendar date labelled \"approved\" on its own report page, which the archive records in UTC; where a report page shows only a single date, that date is used. Reports approved on December 11, 2026 or later are excluded. Report numbers not present in the archive when resolution is assessed on December 11, 2026 (withdrawn, merged, or never published) are likewise excluded.",
+      "fine_print": "Where the date shown in the 2026 listing differs from the date on the report's own page, the date on the report page governs. A report that has been revised is dated by its original approval, not by the date of a later revision.",
+      "url": "https://www.metaculus.com/questions/46839",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46840,
+      "question_id": 47098,
+      "question_type": "BinaryQuestion",
+      "format_context": {
+        "question_type": "BinaryQuestion"
+      },
+      "close_time_utc": "2026-11-30T21:52:34+00:00",
+      "question_text": "Will Oracle's 5-year CDS spread be at or above 400 basis points on 10 December 2026?",
+      "background_info": "A credit default swap (CDS) on a company is insurance against that company failing to pay its debt; the quoted spread is the annual cost in basis points (bp) of protecting $100 of face value for five years, so a 364 bp spread means roughly $3.64 a year per $100 of Oracle debt. Wider spreads = higher perceived default risk.\n\nStatus quo (as of 30 November 2026): Oracle's 5-year CDS has widened dramatically. Investing.com's \"Oracle Corporation CDS 5 Year USD\" (ORCL5YUSAX) series shows a 52-week range of 78.589–372.500 bp, with the value at 364.250 bp for 26 November 2026 and a then-record close of 367.500 bp on 25 November (intraday high 372.500). The climb has been steep and recent: ~296 bp on 13 November, ~329 bp on 23 November, then 362.500 bp on 24 November. Over the same period press reports, citing S&P Global Market Intelligence data, described a record 356 bp on 24–25 November — up from 154 bp at end-2025 and only 35–45 bp in mid-2025, when Oracle was priced as a top-tier investment-grade credit.\n\nWhy spreads have widened: Oracle is the most leveraged of the large \"hyperscalers\" building AI data centres. Reported figures put total debt around $155.9bn and total liabilities near $236bn, with interest expense up ~55% year on year to about $1.4bn in fiscal Q1 FY2027 and free cash flow of roughly -$5.4bn after ~$28.5bn of capex. Massive multi-year computing commitments tied to AI customers (notably OpenAI) underpin the revenue story but require heavy debt funding. AI-related debt issuance reached roughly $466bn through September 2026 versus ~$101bn a year earlier (Morgan Stanley data), and the Bank of England's November 2026 Financial Stability Report put hyperscaler total potential exposure at just over $4 trillion. Peer 5-year spreads illustrate the spectrum: CoreWeave ~1,314 bp (implying a ~68% five-year default probability), SoftBank 501 bp, Nvidia ~129 bp, Meta ~112 bp, Alphabet ~92 bp.\n\nRatings and catalysts: on 2 November 2026 Moody's (Baa2, negative outlook), S&P (BBB-) and Fitch (BBB) all affirmed Oracle's investment-grade ratings, so the CDS market is pricing the company well inside its rating category — around the level of the broad US high-yield index. Oracle's Investor Relations FAQ lists its next earnings release (fiscal Q2 2027) for 14 December 2026, i.e. after this question resolves, so the window contains no scheduled Oracle-specific catalyst (should Oracle move that release earlier, it would become the dominant driver of the spread). Moves from now through 10 December will be driven by broader AI-credit sentiment, equity-market conditions, news on AI-related financing, and any rating-agency commentary.\n\nSource mechanics: Investing.com publishes one daily \"Price\" per date in its historical table (values to three decimals, in bp), typically with a one-trading-day lag, and it sometimes carries an unchanged or thin quote on US market holidays (e.g. Thanksgiving, 26 November 2026).\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves using the daily \"Price\" values in the Historical Data table on Investing.com's \"Oracle Corporation CDS 5 Year USD\" page (https://www.investing.com/rates-bonds/oracle-corporation-cds-5-year-usd-historical-data); values there are in basis points, so a Price of 412.500 means 412.5 bp. It resolves YES if the Price shown for 10 December 2026 is 400.000 or above, and NO if that Price is below 400.000. If the page still lists no Price for 10 December 2026 at 23:59 UTC on 17 December 2026, the Price for 11 December 2026 is used instead (and if the page lists no Price for either date, the question is annulled). If the Investing.com page is unavailable or the series is discontinued, resolution uses Oracle's 5-year CDS spread for 10 December 2026 from S&P Global Market Intelligence, as reported by [credible sources](https://www.metaculus.com/faq/#definitions), applying the same 400 bp threshold.",
+      "fine_print": "Different data providers quote materially different levels for the same instrument: press reports citing S&P Global Market Intelligence put Oracle's 5-year spread at a record 356 bp on 24–25 November 2026, while the Investing.com series stood at 362.5–367.5 bp on those dates. Only the \"Price\" column of the Investing.com page linked in the resolution criteria determines resolution; the Open, High and Low columns are not used. If the page displays more than one value for 10 December 2026 (e.g. an intraday figure later replaced by a closing figure), the most recently displayed value at the time the question is resolved is used.",
+      "url": "https://www.metaculus.com/questions/46840",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46841,
+      "question_id": 47099,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 12400.0,
+        "upper_bound": 13700.0,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T22:06:36+00:00",
+      "question_text": "How many cumulative confirmed Ebola cases will DR Congo's INSP report for 9 December 2026?",
+      "background_info": "The Democratic Republic of the Congo (DRC) is in the middle of its 17th Ebola outbreak, caused by Bundibugyo virus (BDBV), officially notified on 8 May 2026 and declared on 15 May 2026 in Ituri province. It is by far the largest Bundibugyo outbreak on record and was declared a Public Health Emergency of International Concern; on 18 November 2026 WHO's Director-General, concurring with the third IHR Emergency Committee, determined that it continues to constitute a PHEIC (WHO Disease Outbreak News, 20 November 2026: https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630).\n\nSTATUS QUO. The Institut National de Santé Publique (INSP) publishes a daily situation report (SitRep) for the outbreak, numbered sequentially (one number per calendar day of reporting) and dated by its reporting date, usually appearing one to three days later. Recent national cumulative totals of confirmed cases:\n\n- 14 Nov: 11,376\n- 19 Nov: 11,723 (SitRep N°189)\n- 21 Nov: 11,821 (N°191)\n- 22 Nov: 11,886 (N°192)\n- 23 Nov: 11,955 (N°193)\n- 24 Nov: 12,021 (N°194)\n- 25 Nov: 12,089 (N°195)\n- 26 Nov: 12,176 (N°196)\n- 27 Nov: 12,254 (N°197), with 6,025 deaths (case fatality 49.2%), 3,387 recoveries and 1,160 patients in isolation\n\nThat is roughly 65–85 newly confirmed cases per day, averaging about 72/day between 21 and 27 November and about 67/day between 14 and 27 November. Transmission is concentrated in Ituri (8,219 cumulative cases; 47.2% case fatality) and Nord-Kivu (3,314 cases; 56.1% case fatality; about 55% of newly notified cases), with Haut-Uélé (576), Tshopo (117) and four other provinces reporting a handful of cases each. 69 health zones in 8 provinces have been affected, with active transmission in roughly 48 health zones as of mid-November; Sud-Kivu and Sud-Ubangi have gone more than 42 days without a case. WHO's weekly reporting put epidemiological week 46 (9–15 November) at 442 confirmed cases, about 63/day. Independent trackers compile the same INSP data: ECDC's multi-country outbreak page (updated on Thursdays; last updated 26 November 2026) showed 12,021 confirmed cases and 5,904 deaths for DRC from data to 24 November (https://www.ecdc.europa.eu/en/ebola-disease-multi-country-outbreak-2026).\n\nTREND CONTEXT. Daily incidence has been broadly flat to slightly rising since late October, with Nord-Kivu's share of new cases increasing and Ituri remaining the epicentre. Response measures include contact tracing (77.6% of listed contacts seen, per INSP), isolation in Ebola treatment centres and vaccination, while WHO highlights security, funding and community-trust constraints. The outbreak is nowhere near the 42-day zero-transmission count needed for an end-of-outbreak declaration, so reporting is expected to continue through December.\n\nARITHMETIC FOR THIS QUESTION. Bulletin N°197 carries data for 27 November, and bulletins have been numbered one per day since at least N°173 (3 November), so the bulletin for 9 December 2026 should be SitRep N°209, published on 10–12 December. Twelve days at the recent pace of ~70 newly confirmed cases per day would put the cumulative total at roughly 13,050–13,150; a marked slowdown (to ~40/day) would leave it near 12,750, while an acceleration (to ~100/day) would push it above 13,400. Note that INSP occasionally re-issues bulletins in corrected versions and its historical series contains small revisions, so the figure reported for a given date can differ modestly from a simple extrapolation of daily increments.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the cumulative number of confirmed Ebola virus disease cases that the Institut National de Santé Publique (INSP) of the Democratic Republic of the Congo reports in the daily situation report (SitRep) whose reporting date (\"Date de rapportage\"; header of the form \"SitRep N°___/MVE-BDBV/09/12/2026\") is 9 December 2026 — expected to be SitRep N°209, posted at https://insp.cd/ and archived at https://ebola-tracker.org/en/reports. The value used is that bulletin's national cumulative total of confirmed cases, i.e. the figure in the bulletin's banner (the same figure appears in its \"Depuis le début de l'épidémie, la RDC a enregistré X cas confirmés\" sentence), not the number of new cases and not any suspected or probable case count; for example, a reported cumulative total of 13,061 resolves as 13061. If no bulletin with a 9 December 2026 reporting date is published or retrievable, the DRC country-level confirmed-cases value for 9 December 2026 in the ebola-tracker.org database (https://ebola-tracker.org/en/database) is used; if no figure for 9 December 2026 is ever published, the question is annulled.",
+      "fine_print": "If INSP issues a corrected version (\"corrigée\") of the 9 December 2026 bulletin published before 15 December 2026, that corrected bulletin's banner figure is used. Cumulative totals in bulletins for later reporting dates do not affect resolution.",
+      "url": "https://www.metaculus.com/questions/46841",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46842,
+      "question_id": 47100,
+      "question_type": "BinaryQuestion",
+      "format_context": {
+        "question_type": "BinaryQuestion"
+      },
+      "close_time_utc": "2026-11-30T22:26:40+00:00",
+      "question_text": "Will the Houthis claim or be reported to have attacked a Saudi Red Sea port between 10 and 11 December 2026?",
+      "background_info": "The Houthi–Saudi conflict escalated sharply in the last week of November 2026, and Saudi Arabia's Red Sea coast has become the main front. With the Strait of Hormuz badly disrupted (JMIC counts 17 tankers struck there since 1 November), Saudi crude and container flows have shifted to the Red Sea ports of Jeddah, Yanbu, Rabigh and Jazan, which are now the kingdom's main export workaround.\n\nAfter the Saudi-led coalition struck Hodeidah port on 25 November following a second evacuation order, the Houthis declared that Jeddah and all Saudi Red Sea ports would be targeted and urged shipping companies to move vessels out. Houthi military spokesman Yahya Saree has since claimed repeated operations: a Jizan (Jazan) port strike on 25 November; a 28 November statement claiming five attacks in 48 hours (including Riyadh's King Khalid airport, the Jazan refinery, the Hawiyah gas plant and two power stations); and a 29 November statement claiming attacks on Jeddah port plus the Al-Uthmaniyah and Shadqam gas plants in the Eastern Province. Saudi air defences have reported intercepting missiles and drones (including over Jeddah and Ras Tanura), and the coalition has kept striking Yemen, including the Ras Isa fuel terminal, after ordering its evacuation.\n\nDe-escalation is also on the table: on 29–30 November the head of the Houthi Supreme Political Council, Mahdi al-Mashat, sent a comprehensive ceasefire proposal to Riyadh via Oman, offering to stop strikes on Saudi airports, ports, shipping and oil facilities in exchange for reopening Sanaa airport and Houthi-held ports; there was no positive Saudi response as of 30 November.\n\nMaritime traffic in the southern Red Sea remains depressed but open. JMIC Advisory Update 117 (26 November, https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_117_26-nov.pdf) reports \"no corroborated attack on commercial shipping in the Red Sea since 24 August 2026\", with the regional threat level at SEVERE and Bab el-Mandeb/Southern Red Sea at SUBSTANTIAL; UKMTO recorded armed men boarding a cargo ship about 64 nm southwest of Balhaf on 28 November (crew safe). Bab el-Mandeb transits ran at roughly 24 vessels/day on 22–25 November versus a 2023 baseline of about 61, and IMF PortWatch put tanker transits at 8.3/day in the week to 22 November, 32% below the September 2025–February 2026 average. Carriers have stayed in Jeddah but added surcharges, with war-risk quotes around 3% for tankers at Yanbu and 7% further south (https://enterpriseam.com/ksa/2026/11/26/shipping-lines-stay-in-jeddah-but-raise-prices-as-houthis-threaten-saudi-red-sea-ports). Brent front-month traded near $95–96 on 30 November, up from about $89 on 24 November.\n\nHouthi claims are typically issued in the evening (Sanaa time) via Saree's Telegram channel and reported by Reuters within hours — for example, his 29 November statement was logged around 21:23 GMT — so a claim made on 10 or 11 December should be publicly verifiable the same day.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "Resolves YES if, between 2026-12-10 00:00 UTC and 2026-12-11 23:59 UTC, a Houthi attack on a Saudi Red Sea port is claimed or reported: (a) the Houthi military spokesman, Brig. Gen. Yahya Saree (https://t.me/army21ye), or another official Houthi military source, issues a public statement in that window claiming responsibility for such an attack; or (b) [credible sources](https://www.metaculus.com/faq/#definitions) report in that window that Houthi fire struck (hit or damaged) a target at such a port. Prong (b) is not satisfied by reports that projectiles were intercepted or fell outside the port, unless the same attack is claimed under prong (a). \"Saudi Red Sea port\" means the port areas of Jeddah Islamic Port, Yanbu Commercial Port, King Abdullah Port (Rabigh) and Jazan Port, plus the industrial complexes inside or directly adjoining them — specifically Jazan City for Primary and Downstream Industries (including the Jazan refinery), Yanbu Industrial City and Petro Rabigh — together with port infrastructure such as berths, terminals and jetties, and vessels at those ports. Claims and reports issued before 2026-12-10 00:00 UTC do not count, and neither do reports about an attack already claimed or reported before the window; a first-time claim or report issued inside the window counts if the attack it describes occurred on or after 2026-12-01. Otherwise the question resolves NO.",
+      "fine_print": "A single statement claiming several attacks resolves YES if at least one named target is a qualifying Saudi Red Sea port; for example, Saree's 29 November 2026 statement naming Jeddah port alongside two gas plants in the Eastern Province would have resolved YES. A Houthi claim is sufficient even if Saudi Arabia says the projectiles were intercepted or that no damage occurred — the question asks whether an attack was claimed or reported, not whether it succeeded. Commentary by analysts, unofficial social-media accounts or Houthi supporters does not count as a Houthi claim, and if a claim or report does not name the port, YES requires a credible source identifying the target as one of the ports or adjoining complexes defined above. Targets outside that definition — Riyadh, Ras Tanura, or power plants outside a port area — do not resolve YES on their own.",
+      "url": "https://www.metaculus.com/questions/46842",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46843,
+      "question_id": 47101,
+      "question_type": "BinaryQuestion",
+      "format_context": {
+        "question_type": "BinaryQuestion"
+      },
+      "close_time_utc": "2026-11-30T22:34:10+00:00",
+      "question_text": "Will Kyrgyzstan's CEC have officially registered at least one presidential candidate before 11 December 2026?",
+      "background_info": "Kyrgyzstan's presidential election is set for 27 January 2027. Eleven people notified the CEC of their intention to run before nominations closed on 13 November 2026 (official list: https://shailoo.gov.kg/ru/vybory-prezidenta-kr-2027/spisok-kandidatov-uvedomivshih-o-namerenii-uchastvovat-v-ocherednyh-vyborah-prezidenta-kyrgyzskoj-respubliki). To be registered, each must submit 30,000–60,000 voter signatures collected electronically through the state \"Tunduk\" portal, hold a Kyrgyz-language certificate at B2 level (tested in October 2026, before nomination), have paid the non-refundable 1 million som electoral deposit (paid at the nomination stage) and prove sole Kyrgyz citizenship.\n\nCEC calendar (https://shailoo.gov.kg/ru/news/8729): signature collection ends at midnight on 7 December 2026; signature sheets must be delivered to the CEC by 8 December; the CEC's working group has 10 calendar days to verify signatures; the remaining registration documents (chiefly the biographical questionnaire) are due by 12–13 December; candidate registration must be completed by 22–23 December (CEC documents say 23 December; CEC deputy chair Aidana Zhupueva was quoted by Kabar as saying 22 December); campaigning runs from 23 December 2026.\n\nUnder the election law the CEC must carry out its checks and adopt a registration decision within 10 calendar days of receiving a candidate's documents, so registration can occur well before the 13 December document deadline if a candidate's package is complete early. The CEC has been processing candidates individually as paperwork arrives: on 27 November 2026 its working group verified all 31,140 of Syimyk Japykeyev's signatures and issued him the verification certificate, more than a week before the signature-sheet deadline (https://kaktus.media/doc/557580_cik_proveril_podpisi_v_podderjky_syymyka_japykeeva.html). As of 30 November 2026, however, no candidate has been registered: the CEC's decisions log (https://shailoo.gov.kg/ru/npacik/Resheniya_CIK_KRKR_BShKnyn_chechimderi) shows only decisions on authorized representatives, observers and organisational matters, the latest being No. 98 of 27 November.\n\nSignature standings on the evening of 29 November 2026 (Kaktus.media: https://kaktus.media/doc/556899_semero_pretendentov_v_prezidenty_sobrali_po_30_tys._podpisey._kto_eshe_ne_nabral.html): Sadyr Japarov 60,000 (collection closed); Aimen Kasenov 44,802 (collecting); Iskhak Masaliev 38,109 (closed); Baktybek Kalmanatov 34,530 (collecting); Klara Sooronkulova 34,289 (closed); Syimyk Japykeyev 31,140 (closed); Azamat Esenbekov 30,246 (collecting); Akai Kydyrov 27,278; Bakytbek Adylov 24,955; Mambetzhunus Abylov 14,983; Aibai Amur 14,802. The four who closed their collection early (Japarov, Masaliev, Sooronkulova, Japykeyev) are best placed to hand in a complete registration package and be registered before mid-December, while the rest are still collecting signatures until 7 December.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves Yes if, before 11 December 2026 (Bishkek time, UTC+6), Kyrgyzstan's Central Commission for Elections and Referenda (CEC) has adopted a decision registering at least one candidate for the 27 January 2027 presidential election — i.e. a decision of the form \"О регистрации кандидата на должность Президента Кыргызской Республики [name]\". The authoritative record is the CEC's decisions log at https://shailoo.gov.kg/ru/npacik/Resheniya_CIK_KRKR_BShKnyn_chechimderi; if the registration is not visible there, [credible sources](https://www.metaculus.com/faq/#definitions) reporting that the CEC registered a presidential candidate will be used. Decisions registering authorized representatives (уполномоченных представителей), observers or other persons do not count, and a CEC decision refusing a candidate registration does not count. If no presidential candidate has been registered by the cutoff, the question resolves No.",
+      "fine_print": "A CEC registration decision published after 10 December 2026 still counts if the decision itself is dated before 11 December 2026 (Bishkek time).",
+      "url": "https://www.metaculus.com/questions/46843",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46844,
+      "question_id": 47102,
+      "question_type": "DiscreteQuestion",
+      "format_context": {
+        "question_type": "DiscreteQuestion",
+        "lower_bound": 11.495,
+        "upper_bound": 12.305000000000001,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 82,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T22:35:32+00:00",
+      "question_text": "What will Bolivia's official exchange rate (BCB TCO, Bs/USD) be on December 11, 2026?",
+      "background_info": "In June 2026 Bolivia abandoned its long-standing official peg of 6.96 bolivianos per US dollar (in place since 2011) and moved to a flexible, market-based exchange regime. The Banco Central de Bolivia (BCB) now sets a daily Tipo de Cambio Oficial (TCO) — computed as the amount-weighted median of banks' dollar transactions with their clients — and publishes each quote with a cut-off date (\"fecha de corte\") and a validity period (\"vigencia\"). The new regime opened at Bs 9.73 per dollar on June 27, 2026, jumped to roughly Bs 12.15 by the end of July, retreated through August (Bs 12.13 on August 3, Bs 11.50 on August 24) and has since oscillated in the Bs 11.5–12.1 area. Recent quotes in force: Bs 12.09 (November 1–3), Bs 11.89 (November 6), Bs 11.81 (November 7–9), Bs 11.75 (November 10), Bs 11.78 (November 24), Bs 11.86 (November 25–26), Bs 11.85 (November 27) and Bs 11.90 in force for November 28–30, 2026 (cut-off November 27). Bloomberg reported in late November that the boliviano is the world's worst-performing currency in 2026, down about 41% against the dollar since January. In the parallel P2P market the dollar trades at roughly Bs 12.00–12.06, a gap of only about 1% over the official rate.\n\nMacro backdrop: the BCB's latest reading shows monthly inflation of 2.07% and 12-month inflation of 7.08%; the monetary base stood at Bs 126.9 billion on November 26 against a 2026 programme target of Bs 134.1 billion; the 7-day repo reference rate is 14.0% and 273-day auction yields about 10.4%. Bolivia is phasing in a fuel-subsidy reform (diesel was cut to Bs 18.86 per litre on November 30, 2026), operates under an IMF technical agreement and holds very low international reserves. Politically, President Rodrigo Paz's government has been under sustained pressure — the diffusion since late August of audio recordings attributed to his former adviser Fernando Cerimedo, protests and the May 2026 blockades — which has fed both inflation and exchange-rate uncertainty.\n\nThe daily path of the TCO has been volatile in both directions, with moves of Bs 0.05–0.15 per day common and several changes of direction between August and November 2026, so the level eleven days out is genuinely open. Research worth doing includes the BCB's publishing pattern and intervention stance, its monetary-programme targets, the parallel-market gap, inflation and reserve data, and the political situation.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the Banco Central de Bolivia (BCB) Tipo de Cambio Oficial (TCO) — the official boliviano/US dollar rate computed as the amount-weighted median of bank transactions — in force (\"vigente\") on Friday, December 11, 2026, as published on the BCB's website at https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php. The answer is the value in bolivianos per US dollar exactly as the BCB publishes it (e.g., a TCO of 11.90 resolves as 11.90). If the BCB does not publish a TCO in force on December 11, 2026 — for example because the date is declared a holiday — the most recent TCO in force on or before that date is used.",
+      "fine_print": "The value that counts is the TCO whose validity period (\"vigencia\") covers December 11, 2026 — normally the quote with a cut-off date of December 10, 2026 — regardless of whether the BCB's tables list quotes by cut-off or by validity date. The BCB's annual historical table of official quotes (https://www.bcb.gob.bo/tiposDeCambioHistorico/pdf.php?anio=2026) may be used to confirm the value.",
+      "url": "https://www.metaculus.com/questions/46844",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46845,
+      "question_id": 47103,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 0.0,
+        "upper_bound": 100.0,
+        "open_lower_bound": false,
+        "open_upper_bound": false,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T23:03:20+00:00",
+      "question_text": "What percentage of California's area will the U.S. Drought Monitor map released on December 10, 2026 show as abnormally dry or in drought (D0–D4)?",
+      "background_info": "The U.S. Drought Monitor (USDM) is a weekly joint product of the National Drought Mitigation Center, NOAA, USDA and NASA that classifies drought in five categories: D0 (Abnormally Dry — a precursor to drought rather than drought itself), D1 (Moderate), D2 (Severe), D3 (Extreme) and D4 (Exceptional). Maps are released each Thursday morning and reflect conditions as of 7 a.m. ET the preceding Tuesday; the accompanying statistics tables give the percentage of each state's area in each category, with the \"D0-D4\" column reporting the total share of area that is abnormally dry or worse (see the California page at https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?CA).\n\nAs of November 30, 2026, the most recent map (data valid November 24, 2026; released Wednesday, November 25, ahead of Thanksgiving) shows 32.52% of California in D0–D4 and 3.70% in D1–D4, with no D2 or worse anywhere in the state; the state's Drought Severity and Coverage Index (DSCI) is 36. That is a steep retreat from earlier in the autumn: D0–D4 was 72.12% on November 10 and 47.67% on November 17; it was 72.12% at the start of the water year (September 29) and 65.23% three months ago (August 25). Earlier in 2026 the state was entirely free of D0–D4 (0.00% on January 6, 2026), and one year ago (November 25, 2025) it was 18.99%.\n\nThe improvement follows a series of Pacific storms. According to the USDM's November 25 national narrative (https://droughtmonitor.unl.edu/services/data/summary/html/usdm_summary_20261124.html), November 17–23 brought 2–5+ inches of liquid-equivalent precipitation to the central and northern California coast and the Sierra Nevada, with more than 3 feet of Sierra snowfall and California snow water equivalent at roughly 350% of median; an atmospheric river on November 20 also produced record Southern California rainfall (5.54 inches at Running Springs). Over the past 90 days large parts of California have received more than 150% of normal precipitation, with some areas above 300%. The calendar year is still on the dry side, however: January–October 2026 statewide precipitation was 11.62 inches, 4.62 inches below normal (31st driest on record).\n\nThe short-term outlook favors more moisture. NOAA's Climate Prediction Center 6–10 day precipitation outlook (valid November 29–December 3) favors above-normal precipitation across most of the contiguous U.S., with the highest probabilities centered on California, Nevada and western Utah/Arizona (see https://www.drought.gov/forecasts), and NOAA's winter outlook for December 2026–February 2027 leans wetter than normal across California under a historically strong El Niño, with Southern California given better than 60% odds of a wet winter.\n\nTiming matters for this question: December 10, 2026 is a Thursday, so the map released that day carries data valid Tuesday, December 8, 2026 at 7 a.m. ET and captures precipitation from roughly December 2 through December 8. The December 3 release (data valid December 1) will already be public when this question opens but does not determine its answer. Recent week-over-week changes in California's D0–D4 share have been 15–25 percentage points, and D0 tends to linger in interior and desert areas even after heavy rain elsewhere, so the December 8 figure is genuinely uncertain.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the \"D0-D4\" percent-area figure for California published in the U.S. Drought Monitor (USDM) statistics table for the map with \"Data valid: December 8, 2026\" — the map scheduled for release on Thursday, December 10, 2026 — as displayed at https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?CA. The number to be read is the value in the D0-D4 column of that table (the share of California's area classified Abnormally Dry (D0) or in drought (D1–D4)), expressed in percent; for example, if the table shows D0-D4 = 32.52, the question resolves as 32.52. If the California page has already rolled forward to a later map date when checked, the California statistics for the December 8, 2026 map from the same site (e.g. the archived state statistics/PDF for that date) are used instead.",
+      "fine_print": "The resolution map is identified by its data-valid date (December 8, 2026, 7 a.m. ET), not by the calendar day on which it is posted; if the release is delayed past December 10, 2026, resolution waits for that map. If no D0-D4 percent-area figure for California for the December 8, 2026 map can be found on droughtmonitor.unl.edu, [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
+      "url": "https://www.metaculus.com/questions/46845",
+      "supported_by_current_validator": true
     }
   ],
   "truncated": false,
-  "refresh_run_id": "46479786887",
-  "refresh_request_id": "req-20261130T180023Z-6f3a92bc",
+  "refresh_run_id": "46501905533",
+  "refresh_request_id": "req-20261130T200307Z-7c4a91e2",
   "refresh_trigger": "WORK_REQUEST",
-  "published_at_utc": "2026-11-30T18:02:22.298450+00:00",
-  "freshness_expires_utc": "2026-11-30T18:22:22.298450+00:00",
+  "published_at_utc": "2026-11-30T20:03:47.933508+00:00",
+  "freshness_expires_utc": "2026-11-30T20:23:47.933508+00:00",
   "is_live_tournament_submission_authorized": false
 }
