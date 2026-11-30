@@ -2,20 +2,82 @@
   "schema_version": 1,
   "scope": "AUTHENTICATED_OPEN_SLICE_ONLY_READ_ONLY_NO_SUBMISSION",
   "tournament_requested": "minibench",
-  "checked_at_utc": "2026-11-30T17:02:13.142499+00:00",
+  "checked_at_utc": "2026-11-30T18:02:03.984671+00:00",
   "complete_60_question_census": false,
   "bot_account_tournament_admission_verified": false,
-  "api_open_rows": 0,
-  "eligible_after_status_and_deadline_check": 0,
+  "api_open_rows": 2,
+  "eligible_after_status_and_deadline_check": 2,
   "supported_binary": 0,
-  "supported_all_formats": 0,
-  "counts": {},
-  "items": [],
+  "supported_all_formats": 2,
+  "counts": {
+    "api_rows": 2,
+    "eligible_NumericQuestion": 2
+  },
+  "items": [
+    {
+      "post_id": 46832,
+      "question_id": 47090,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 5.0,
+        "upper_bound": 5.8,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T20:48:26+00:00",
+      "question_text": "What will the high yield be at the U.S. Treasury's 30-year bond reopening auction on December 10, 2026?",
+      "background_info": "The U.S. Treasury auctions 30-year bonds every month, with quarterly new issues (February, May, August, November) and reopenings of the most recent issue in the other months. The December 2026 sale is a reopening: per the Treasury's Tentative Auction Schedule (https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.pdf), the 30-Year BOND reopening is announced Thursday, December 3, 2026, auctioned Thursday, December 10, 2026, and settles Tuesday, December 15, 2026. It reopens the 5.375% bond maturing November 15, 2056 (CUSIP 912810UY2), which Treasury sold as a new issue on November 12, 2026. Offering size will be announced on December 3; the November new issue was $25bn and the two prior 30-year reopenings (September and October) were $22bn each.\n\nRecent 30-year auction results (TreasuryDirect): Nov 12, 2026 — 5.441% high yield, 5.375% coupon, $25bn, bid-to-cover 2.36 (lowest at a 30-year since June), indirect bidders 68.1%, dealers 11.4%; Oct 8, 2026 — 5.618% (a soft print, 2.54 bid-to-cover); Sep 10, 2026 — 5.308% (2.61); Aug 13, 2026 — 5.216% (2.39); Jul 9, 2026 — 5.058%; Jun 15, 2026 — 5.020%. The 2026 range of 30-year auction high yields is therefore roughly 5.02%–5.62%, and bid-to-cover has run about 2.30–2.66.\n\nSecondary-market context: the Daily Treasury Par Yield Curve put the 30-year at 5.33% on November 27, 2026 (up 9bp on the day), with the 20-year at 5.36% and the 10-year at 4.94%; on November 30 the 30-year traded around 5.30–5.31%. A 30-year auction typically clears within a few basis points of the prevailing when-issued yield — in November the auction stopped at 5.441% against a market yield of about 5.437% at the time, i.e. a marginal tail; in October the sale tailed more visibly.\n\nMacro backdrop: the federal funds target range is 3.75%–4.00% and markets price roughly a 96% chance of a 25bp hike at the December 8–9, 2026 FOMC meeting, which concludes with a Summary of Economic Projections the day before the auction. The November jobs report is due December 4 and November CPI is released at 08:30 ET on December 10 — the morning of the auction, which closes at 13:00 ET. Auction results are posted on TreasuryDirect within minutes of the 13:00 ET close.\n\nA forecaster's answer is essentially the when-issued yield for this bond at 13:00 ET on December 10, adjusted for the typical tail or stop-through at 30-year auctions: hotter CPI or hawkish Fed signalling pushes the clearing yield up, softer inflation or strong long-end demand (pensions, foreign official buyers) pulls it down.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves to the high yield reported by the U.S. Treasury for the 30-Year bond reopening auction scheduled for December 10, 2026 (a reopening of the 5.375% bond maturing November 15, 2056), or for that same auction if it is rescheduled to a date on or before December 12, 2026, as shown for that auction on TreasuryDirect's Auction Results page: https://www.treasurydirect.gov/auctions/auction-results/. The high yield is the highest yield accepted among competitive bids, as published by Treasury in percent; for scale, a published high yield of 5.441% resolves as 5.441. If the auction is not held by December 12, 2026 (UTC), the question is annulled. If TreasuryDirect's Auction Results page is unavailable, the Treasury's official auction results release for that auction, or [credible sources](https://www.metaculus.com/faq/#definitions) reporting the same figure, will be used.",
+      "fine_print": "The resolving figure is the auction's high yield only — not the security's interest rate (coupon), the median yield, or the secondary-market 30-year Treasury yield on the day of the auction.",
+      "url": "https://www.metaculus.com/questions/46832",
+      "supported_by_current_validator": true
+    },
+    {
+      "post_id": 46833,
+      "question_id": 47091,
+      "question_type": "NumericQuestion",
+      "format_context": {
+        "question_type": "NumericQuestion",
+        "lower_bound": 2300000.0,
+        "upper_bound": 4300000.0,
+        "open_lower_bound": true,
+        "open_upper_bound": true,
+        "zero_point": null,
+        "cdf_size": 201,
+        "recommended_quantile_levels": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          90
+        ]
+      },
+      "close_time_utc": "2026-11-30T20:48:53+00:00",
+      "question_text": "What will the Tehran free-market US dollar sell rate be, in rials, on 10 December 2026?",
+      "background_info": "Iran has no single exchange rate: this question concerns the open (\"free\") market rate in Tehran as tracked by currency-tracking websites, not the Central Bank of Iran's far stronger official rate. On 30 November 2026, Alanchand (https://alanchand.com/en/currencies-price/usd) showed the dollar selling for 2,992,000 rials and buying at 2,962,000 rials, down 1.4% on the day from the all-time high of 3,052,000 rials set on 29 November. The rial has more than halved in 2026: the open-market rate was about 1,351,000 rials at the start of the year (+121% since) and about 1.15 million rials a year earlier (+154% year on year).\n\nMovements have been violent and accelerating: roughly 2,642,000 rials on 12 November, about 2,850,000 on 24 November, above 2,950,000 on 26 November, a record 3,052,000 on 29 November, and 2,992,000 on 30 November. Drivers include the war with the United States and Israel that began on 28 February 2026 and is now in its tenth month, a US naval blockade that has choked Iranian oil exports, and steadily tightening US financial sanctions — on 24 November Washington sanctioned 22 entities and 8 individuals tied to Iran's overseas financial networks, including exchange houses. October consumer-price inflation was 88.7% year on year (food and beverages 112.6%), per the Statistical Center of Iran, and on 30 November US Treasury Secretary Scott Bessent compared the currency's collapse to Weimar Germany's hyperinflation.\n\nThe Central Bank of Iran has said it is ready to intervene, and past episodes show the open-market quote can fall quickly on dollar injections, crackdowns on dealers or improved war news — so the 10-day direction is genuinely open. Trackers also disagree by roughly 1%: Bonbast (https://www.bon-bast.com/) quoted 298,500 toman (= 2,985,000 rials, since one toman equals ten rials) at 15:41 UTC on 30 November, and its dated archive listed 302,700 toman for 29 November. This question therefore fixes the source to Alanchand's date-stamped daily archive (https://alanchand.com/en/currencies-price/archive/usd), which lists one historical price per day for the dollar.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.6.1\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "resolution_criteria": "This question resolves on the US Dollar price listed for the date 10 December 2026 in Alanchand's historical price archive at https://alanchand.com/en/currencies-price/archive/usd. If that archive shows separate buy and sell prices for the date, the sell price is used; if it shows a single price per day, that price is used; if it shows several values for the date (for example a high, a low and a close), the last/closing value for that date is used. The answer is that rate in rials, entered as a plain number (a listed value of 3,120,000 resolves as 3,120,000); if Alanchand lists the figure in toman rather than rials, it is multiplied by 10 to convert to rials (a listed 312,000 toman resolves as 3,120,000). If no figure for 10 December 2026 has been posted when the archive is checked, resolution waits until one appears; if Alanchand never publishes a figure for that date, resolution uses the most recent Alanchand figure published for a date before 11 December 2026, and if no such Alanchand figure exists the question is annulled.",
+      "fine_print": "If Alanchand quotes the dollar on 10 December 2026 in new rials or any other rescaled unit rather than in existing rials — for example because the zero-removal law passed in 2025 has been applied to market quotes — the question is annulled. Continued quotation in existing rials is unaffected by that law.",
+      "url": "https://www.metaculus.com/questions/46833",
+      "supported_by_current_validator": true
+    }
+  ],
   "truncated": false,
-  "refresh_run_id": "46468677373",
-  "refresh_request_id": "req-20261130T170149Z-b7e4c91a",
+  "refresh_run_id": "46479786887",
+  "refresh_request_id": "req-20261130T180023Z-6f3a92bc",
   "refresh_trigger": "WORK_REQUEST",
-  "published_at_utc": "2026-11-30T17:02:32.474003+00:00",
-  "freshness_expires_utc": "2026-11-30T17:22:32.474003+00:00",
+  "published_at_utc": "2026-11-30T18:02:22.298450+00:00",
+  "freshness_expires_utc": "2026-11-30T18:22:22.298450+00:00",
   "is_live_tournament_submission_authorized": false
 }
