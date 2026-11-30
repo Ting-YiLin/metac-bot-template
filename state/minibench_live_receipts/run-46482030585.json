@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "PUBLIC_MINIBENCH_SCORING_STATUS_NO_FORECASTS",
+  "run_id": "46482030585",
+  "workflow": "MINIBENCH_LIVE_SCORING",
+  "processed_at_utc": "2026-11-30T18:14:29.456790+00:00",
+  "state": "BATCH_PROCESSED",
+  "files_seen": 1,
+  "entries": [
+    {
+      "state": "FORECAST_AND_PRIVATE_COMMENT_CONFIRMED",
+      "question_id": 47090,
+      "post_id": 46832,
+      "forecast_type": "NumericQuestion",
+      "forecast_post_attempted": true,
+      "forecast_confirmed": true,
+      "comment_confirmed": true,
+      "comment_post_state": "PRIVATE_COMMENT_CONFIRMED",
+      "forecast_post_returned": true,
+      "forecast_http_status": 201,
+      "preflight_exact_readback_state": "READBACK_MISSING_OR_UNKNOWN",
+      "forecast_readback_state": "FORECAST_CONFIRMED",
+      "readback_expected_length": 201,
+      "deadline_utc": "2026-11-30T20:48:26+00:00",
+      "sealed_file": "sealed-33ceadb3ff3cb8482c52c182.json",
+      "forecast_author": "ENSEMBLE_ARITHMETIC",
+      "subagent_call_status": "UNAVAILABLE",
+      "model_attestation": "MODEL_ID_NOT_ATTESTED",
+      "ensemble_members": [
+        {
+          "member": "A",
+          "model_requested": "Sol High",
+          "model_returned": "gpt-6-luna/high controller fallback",
+          "effort_requested": "high"
+        }
+      ]
+    }
+  ]
+}
