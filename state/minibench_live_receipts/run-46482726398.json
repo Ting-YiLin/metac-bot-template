@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "PUBLIC_MINIBENCH_SCORING_STATUS_NO_FORECASTS",
+  "run_id": "46482726398",
+  "workflow": "MINIBENCH_LIVE_SCORING",
+  "processed_at_utc": "2026-11-30T18:18:08.724218+00:00",
+  "state": "BATCH_PROCESSED",
+  "files_seen": 1,
+  "entries": [
+    {
+      "state": "PROCESS_ERROR_NO_AUTO_RETRY",
+      "error_type": "ValueError"
+    }
+  ]
+}
