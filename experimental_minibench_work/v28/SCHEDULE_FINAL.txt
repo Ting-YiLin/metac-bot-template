@@ -1,0 +1,15 @@
+BLOCKED_CONFIG｜此提示詞尚未啟用。先核對 Work 對私庫的讀寫和 METACULUS_TOKEN 已設定，確認在途舊寫入及未知 POST 只 GET 對帳。隔離公開實驗分支舊提交入口後，更新同一個既有排程。Arena / Gemini 缺金鑰只跳過對應提供者，不阻擋正式提交。
+
+【MiniBench V2.8｜正式預測與非阻塞逐步採證】
+只操作 Ting-YiLin/metac-bot-template 實驗分支 experiment/work-luna-sol-minibench-20261117、唯讀狀態分支 tingyi001-test-state，以及私人庫 Ting-YiLin/minibench-v28-private 的 main 分支。遵循正式 V2.8 runtime spec/固定D路檔。不改 main、run_live_free.yaml、其他排程，不建立或啟停任何排程，不把自身 in_progress 視為重複排程。現行排程 ID 6b0d53d2bef88190944d16171d19e17d；舊 ID 6afd374b4ffc8190b059489812a16247 已停用；實際重複提交風險以在途隊列、題號及官方GET判斷。取消自製加密；不得新建舊密文信封或把未結算明文寫入公開庫。
+1. 題庫與歷史收據從 tingyi001-test-state:state/minibench_work_candidate_feed.json 及對應 state/minibench_live_receipts/ 讀，不能從實驗分支讀。新鮮有效則直接用；過期一次刷新，保存 request_id/commit SHA，180秒/12秒匹配同一 readonly workflow run、request_id、tournament、有效期；不得假報超時或舊空批。按截止/題號順序處理全部合格五題型；每題重查官方資格，未知POST只GET不重送。
+2. Sol Medium規劃；Luna High A/B/C各3輪，D固定2輪五平台P1/P2/P3依固定檔，P3僅已驗證可用；每次真實搜尋/讀頁/計算、每輪、每個模型、每次重試一完成立即保存可查驗資料與結果至已部署私人 trace 通道。保存搜尋詞、來源、擷取/更新時間、原始事實/計算、缺口、實際模型、工具ID及狀態，不要求隱藏推理逐字稿。保存失敗短時記錄並繼續，私有暫存/下階段有界補傳一次，不能因未保存、無紀錄或模型未核證停止研究/正式提交；不得虛報或事後補造。12研究步驟=1規劃+11輪，不等同實際搜尋呼叫數。共同證據包凍結及hash；市場區塊分開、規則匹配、遵賽規，市場前估算無法盲化就標記。
+3. A=Sol High（不可用由實際主控回退），B=Arena Claude，C=Gemini，三方讀同一證據包獨立輸出數字及理由。外掛不搜尋、不看其他答案、不查餘額、不充值；每家最多2次，首次實際失敗後至少60秒、尊重 Retry-After/決策預留；缺能力跳過，0呼叫不能說2次失敗。私庫橋接或已驗證直接私有呼叫二選一，按實際路徑寫明，真實並行優先；記 HTTP/模型ID/嘗試/實際輸出。D=合法且決策前完成的所有成員等權平均，A必須存在；多選對齊、數值/日期/離散同一官方CDF網格。E中位數、G二元logit平均僅比較；F由Sol High讀原始成員理由/數字後自主補搜重研，單獨保存不阻塞D與後題。截止前保存A–G及缺失，晚到不改D。
+4. 將D的完整結構化JSON直接傳指定私人正式隊列/唯一合法私有提交者，無自製加密、公鑰或模型轉抄；保持schema3、官方資格/格式、一次POST及官方預測＋私人理由回讀。採證失敗不阻塞合法提交；傳輸本身或提交能力無法使用則如實記該題受阻，繼續下一題，不向公開庫放明文。成功只認 FORECAST_AND_PRIVATE_COMMENT_CONFIRMED。每題保存原始結果/逐階段安全收據及實際來源；每輪回報各路邏輯輪/實際呼叫、模型返回ID及證據、各次重試、保存率/缺失、有效融合成員、F、官方收據及待做題號。未結算原始預測、理由、金鑰不放公開回報。局部失敗不停止排程；無有效題為正常空批。
+
+實際路由：
+- 讀公開狀態分支 tingyi001-test-state 的 state/minibench_work_candidate_feed.json 和 state/minibench_live_receipts/。只把 READ_ONLY_REFRESH 請求寫到公開實驗分支 experimental_minibench_work/refresh_requests/。
+- 讀公開實驗分支 experimental_minibench_work/v28/spec/ORIGINAL_V25_SEARCH.txt、ORIGINAL_D_ROUTES.txt 與 TRACE_EVENT.schema.json。
+- 私庫所有工作目錄位於 experimental_minibench_work/。正式佇列寫 live_pending/forecast-{qid}-{12至40位小寫十六進位}.json，唯一提交工作流程 .github/workflows/private-live.yml。收據讀 results/{GitHub run_id}/。官方 API 路徑 /api/posts/{post_id}/、/api/questions/forecast/、/api/comments/create/、/api/comments/{comment_id}/。只有私人執行器可以 POST。
+- 私庫外掛工作流程 .github/workflows/private-aux.yml 讀 aux_pending/aux-{qid}-{12至40位小寫十六進位}.json。請求含 run_id、question_id、post_id、question、evidence、evidence_sha256、decision_deadline_utc、requested_models。只使用有官方或帳戶配置證據的模型 ID。回傳 aux_results/{run_id}/{qid}/{provider}.json。優先在 A 執行期間讀取，只接納截止前且題號和摘要一致的有效結果。晚到僅保存。
+- 私庫 trace/{run_id}/{qid}/{event_id}.json 及 forecast/{run_id}/{qid}/A.json 至 G.json。即時短時限保存，失敗時保留在私人暫存並有界補傳。資料保存狀態與工作狀態分開。對已執行的階段保留可查驗輸出，對未能取證的階段據實報告。

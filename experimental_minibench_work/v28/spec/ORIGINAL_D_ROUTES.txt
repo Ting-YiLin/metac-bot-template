@@ -1,0 +1,85 @@
+V2.5 第四路：預測平台固定檢索規格（候選）
+版本日期：2026-11-30｜適用 Luna（搜尋模型）High（高思考）
+目的：公開資料唯讀研究；固定路徑、固定切換，不自行發明新存取方法。
+狀態：聊天網路搜尋環境實測；未部署，未在正式 Work（工作模式）排程驗收。
+
+一、固定流程（可直接納入第四路提示詞）
+輸入：目標原文、結算條件、截止時間、實體、事件、數值門檻、年份。
+先將實體 E、事件 A、年份/月份 T、門檻 K、同義詞 E2/A2 各抽取一次。英文原文優先；保留否定詞、方向和單位。只填入下列模板，不生成新的檢索策略。
+第1輪：五平台各執行 P1；失敗者執行 P2。每平台最多保留3個唯一候選題目。成功條件是可辨識題目網址與題意，非必須有機率。
+第2輪：逐一讀取候選官方題頁，核對結算規則與截止日，取機率/分布、24小時與7天變動、成交量/流動性/預測者數（適用者）；若 P1/P2 未取得題頁或欄位缺失，執行 P3（有權限工具才執行）。每候選網址最多重新讀取一次；各平台最多3個候選題頁。平台內取得足夠資料即停止備援，不停止其餘平台。兩輪是邏輯批次，不等同兩次工具呼叫；不得因單一平台不可用而停止。
+若 P3 仍失敗，記錄失敗狀態，不開第四路額外輪次；最終裁決模型可按既有規格決定是否補搜。禁止登入繞過、付費、規避權限、任何交易或提交到這些平台。禁止把搜尋摘要的抓取日期當作報價更新時間。
+
+二、每平台固定候選路徑
+P1：精確網域搜尋 → 官方題頁。P2：放寬關鍵字/網域路徑，或官方分類/挑戰頁 → 官方題頁。P3：官方資料介面（僅在執行環境已證實可用時）或瀏覽器互動（僅已授權時），否則直接標不可用。對未驗證的 P3 不在每題反覆探測，僅由維護者在環境切換時驗收。
+
+1. Metaculus（預測社群）
+P1: site:metaculus.com/questions/ "E" "A" T
+實測詞：site:metaculus.com/questions/ "Will the US Fed hike" "December 2026"
+題頁：https://www.metaculus.com/questions/46444/will-the-us-fed-hike-at-its-december-2026-fomc-meeting/
+P2: site:metaculus.com/questions E2 A2 T
+入口：https://www.metaculus.com/questions/ ; 已找到的題頁之 Related/Similar Questions（相關/相似題目）也可跟進。
+P2實測：site:metaculus.com/questions "GDP" "2027" 找到缺數值的題29339，點相關題3626成功讀取4.64%（GDP成長率點估計，不是事件機率）。
+P3（待驗證）：https://www.metaculus.com/api/posts/?limit=20&search=URLENCODE(E+A)
+已知題目ID時依官方文件使用 /api/posts/{postId}/；可能需要授權且聚合機率受權限限制。文件：https://www.metaculus.com/api/ ; https://www.metaculus.com/notebooks/38928/bot-tournament-resources-page/docs.adj.news
+欄位：Current estimate（目前估計）、chance（機率）、forecasters（預測者數）、Question Info（結算規則）、Timeline（歷史）。若未揭露聚合結果，記 HIDDEN（未公開），禁止透過提交預測以解鎖本流程資料。頁面未展示規則時標 RULES_MISSING（規則缺失）。賽事自身或禁止使用之聚合預測須排除；以賽事現行條款為準。
+
+2. Polymarket（事件市場）
+P1: site:polymarket.com/event "E" "A" T
+實測詞：site:polymarket.com/event Fed interest rates December 2026
+題頁：https://polymarket.com/event/fed-decision-in-december-20260729232808632/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636?r=predictionhuntweblivedge
+P2: site:polymarket.com E2 A2 T ; 或 site:polymarket.com/predictions E2 A2
+實測分類：https://polymarket.com/finance/fed-rates ; https://polymarket.com/predictions/gdp ; 從分類點入題頁。搜尋入口 https://polymarket.com/search 只讀到篩選器，不能當作已取得搜尋結果。
+P3（待驗證）：https://gamma-api.polymarket.com/public-search?q=URLENCODE(E+A)&limit_per_type=10 ; 再以已取得的事件/市場識別碼或 slug（網址代稱）依現行文件查明細及歷史。官方索引 https://docs.polymarket.com/llms.txt ; https://docs.polymarket.com/market-data/discover-markets.md ; https://institute.polymarket.com/data 。歷史介面有版本變更，不把舊版 CLOB（限價訂單簿）路徑當已驗證；正式部署前以當時官方文件驗收價格歷史介面。
+欄位：各選項價格、成交量（事件/單一合約與24小時/累計不可混淆）、流動性、Rules（規則）、結算來源、截止日期。多選題取所有選項，不由單一選項推論全分布。AI Digest（AI摘要）及FAQ（常見問答）僅輔助；不能取代合約規則及實際價格。只顯示歷史圖軸不代表取得時間序列。
+
+3. Kalshi（事件市場）
+P1: site:kalshi.com/markets "E" "A" T
+實測詞：site:kalshi.com/markets Fed interest rate December 2026
+題頁：https://kalshi.com/markets/kxfeddecision/kxfeddecision/kxfeddecision-26dec
+P2: site:kalshi.com E2 A2 T ; 或 site:kalshi.com/category E2 A2
+實測分類：https://kalshi.com/category/economics/fed ; https://kalshi.com/category/economics/growth ; https://kalshi.com/search（公開清單含機率與量，未測試互動輸入）。從分類點入題頁。
+P3（待驗證）：https://external-api.kalshi.com/trade-api/v2/markets?limit=100&status=open ; 已知 event_ticker（事件代碼）後用 /events/{event_ticker} 或 /markets?event_ticker={event_ticker}；單一合約 /markets/{ticker}。歷史 /series/{series_ticker}/markets/{ticker}/candlesticks?start_ts={開始Unix秒}&end_ts={結束Unix秒}&period_interval=60 。注意代碼須由回應或官網確認，不猜測。列表需分頁；不能用單頁無命中判定無題。
+官方文件：https://docs.kalshi.com/api-reference/market/get-markets ; https://docs.kalshi.com/api-reference/market/get-market-candlesticks
+欄位：Chance（頁面顯示機率）、Yes/No報價、成交量、各選項詳細規則。若買賣報價與顯示機率不同，分欄記錄，不強迫一致。圖表標籤不足以推出24h/7d變化。
+
+4. Manifold（模擬預測市場）
+P1: site:manifold.markets "E" "A" T
+實測詞：site:manifold.markets "Fed" "December" 2026 prediction market manifold
+題頁：https://manifold.markets/BillClintonBubba/fed-decision-in-december
+P2: site:manifold.markets E2 A2 T （必要時使用第二搜尋引擎/深度搜尋模式）；亦可點官方題頁 Related Questions（相關題）或主題標籤。https://manifold.markets/browse 本次只有空殼，不算可用的文字檢索路徑。
+P2實測詞：site:manifold.markets GDP growth 2027 market；題頁 https://manifold.markets/Transparent/chinas-nominal-gdp-exceeds-eus-in-2
+P3（待驗證）：https://api.manifold.markets/v0/search-markets?term=URLENCODE(E+A)&limit=10 ; /market/{id} ; /slug/{slug} ; /bets?contractId={id}&limit=1000 。按官方文件分頁取足歷史，不能假定每次交易可直接重建全部市場類型。https://docs.manifold.markets/api
+欄位：機率、描述、結算規則、交易者/持有人/交易數、模擬幣流動性與量（不得與真實美元相比）。題主自訂結算規則有較高語義風險；見下方反例。
+
+5. Good Judgment Open（群體預測社群）
+P1: site:gjopen.com/questions/ "E" "A" T
+P1實測：site:gjopen.com/questions/ "December" "Federal Reserve" 2026，未取得直接題頁，不反覆重試，直接P2。
+P2（已成功）：site:gjopen.com/challenges E2 A2 T ; 或 site:gjopen.com E2 A2 T
+實測詞：site:gjopen.com/questions Fed interest rates forecast crowd（回傳挑戰頁）；從挑戰頁點入題目。
+固定入口：https://www.gjopen.com/questions （公開題目清單、分類、分頁）
+實測挑戰頁：https://www.gjopen.com/challenges/129-a-challenge-of-interest-rates?page=1&sort=starts_at ; https://www.gjopen.com/challenges/116-in-the-news-2026?tags=Economic+Policy （年度專頁需按年份搜尋，不固定使用過期年份）。
+題頁：https://www.gjopen.com/questions/5767-what-will-be-the-federal-reserve-s-median-projection-for-the-federal-funds-rate-for-2027-in-its-december-2026-projection-materials
+P3（待驗證）：已授權瀏覽器從 https://www.gjopen.com/questions 使用站內 Search Questions（題目搜尋）與挑戰篩選；或公開題頁 Activity（活動紀錄）核對更新。未找到官方公開資料介面文件，不自行猜造。直接 ?search=Federal+Reserve 的網頁請求本次失敗。
+欄位：Crowd Forecast（群體預測）、Change in last 24 hours/week/month（24小時/週/月變化）、各區間、題目起訖、預測人數。公開頁可直接讀取前述變化表，無需登入。新題可能沒有週/月資料。
+
+三、資料驗收（固定，不交由模型自行設計）
+每題每平台留一筆索引；有多個候選則逐一留明細：platform（平台）、route（路徑）、query（搜尋詞）、url（來源網址）、retrieved_at_utc（擷取UTC時間）、source_updated_at（來源明確更新時間，沒有則空）、cache_age（抓取新舊）、title（題名）、status（開放/已關閉/結算）、resolution_excerpt（結算規則摘要及來源）、deadline（期限及時區）、match（EXACT=完全吻合 / RELATED=近似 / REJECT=不符 / UNKNOWN=規則不完整）、outcomes（選項與原始數字及單位）、p_now（目前機率）、p_24h（24小時前）、p_7d（7天前）、delta_24h_pp（24h百分點差）、delta_7d_pp（7d百分點差）、volume/value_unit/volume_window（量、單位、期間）、liquidity（流動性）、n_forecasters（預測者數）、notes（缺口與注意事項）。
+時間差僅可由平台直接公布數值或同口徑時間序列計算。歷史取不晚於比較時間點的最近有效樣本，記錄其時間；超過2小時偏差或沒有數據則留空（候選工程門檻，待驗收）。禁止從圖軸、箭頭、新聞敘述推測。缺失是 null（空值），不是0。已結算或截止之後資訊不得用於歷史盲測。
+來源時間不明時記 SNAPSHOT_UNTIMED（快照未定時）；抓取超過24小時記 STALE（陳舊），不能說是即時價格。抓取日期與實際資料更新時間分開。快照相互矛盾時保留全部來源與時間，不取平均；優先有明確市場時間的數值。頁面數字與摘要衝突則優先結構化報價。
+完全匹配需比對事件對象、判定條件、截止與時區、方向、門檻、權威資料來源、條件事件、取消/作廢規則；不同者只作近似證據。來源不是獨立樣本：跨平台搬運機率應標註；不固定平均或給市場權重。保留獨立估算先行、第四路數字後揭露的原架構。
+失敗碼：NO_MATCH（限定路徑無候選，非證明不存在）、ACCESS_FAIL（存取失敗）、API_UNVERIFIED（介面未驗收）、HIDDEN（數值未公開）、RULES_MISSING（結算規則缺失）、HISTORY_MISSING（歷史缺失）、STALE（陳舊）、PARTIAL（部分可讀）、READ_OK（讀到數值，非等同完全匹配）。
+
+四、測試紀錄（2026-11-30）
+T1 利率：Metaculus 題46444 98%，15預測者；規則與歷史未讀到。Polymarket 上述題約96%，累計事件量約7245萬美元，圖表歷史未成功取數；規則按鈕未展開。Kalshi 題94%，約3170萬美元事件量，另一網址快照93%；歷史精確值未讀到。Manifold 題搜尋快照94%，開頁另一快照74%且時間較舊，題目規則把10月、3月、9月混在一起，應拒用於同一12月命題。Good Judgment Open 題5767 顯示4.1%至4.4%（不含下限、含上限）區間50%，24h +1.0、7d +7.3百分點；這是2027年利率投影而非12月升息。
+T2 GDP（國內生產毛額）相關檢索：
+Metaculus：題29339無數字，相關題3626 4.64%（點估計），成功恢復；https://www.metaculus.com/questions/3626/what-will-the-world-real-gdp-growth-rate-be-in-2030/
+Polymarket：讀到2026 GDP大於2.5%約62%（注意查詢年份2027為預定結算年而非指標年）；https://polymarket.com/event/gdp-growth-in-2026
+Kalshi：2027實質GDP區間2.1%–2.5%顯示17%；https://kalshi.com/markets/kxgdpyear/annual-gdp/kxgdpyear-27
+Manifold：上述中歐GDP題讀到49%（兩月前抓取，僅證明欄位可讀）。
+GJO：挑戰頁→題5764，聯準會2027 GDP投影等於2.4%的預測為43.13%，24h 0、7d -2百分點（六天前抓取）；https://www.gjopen.com/questions/5764-what-will-be-the-federal-reserve-s-median-projection-for-change-in-real-gdp-for-2027-in-its-december-2026-projection-materials
+結論：兩主題各5平台均找到題目及數值（10/10平台×主題搜尋任務，包含近似題及備援），不是10/10完全同題、即時、完整欄位或獨立重複測試。GJO 兩次取得歷史變化；其他平台本次未可靠取得24h與7d歷史精確值。
+資料介面直讀：Polymarket、Kalshi、Manifold、Metaculus 四條網址透過聊天搜尋工具均回報不可存取，0/4。再用 Python（程式語言）requests（網路請求套件）測試四介面及GJO普通頁，5/5 DNS（網域解析）失敗，屬執行環境阻塞，未取得HTTP（網路回應）狀態，非平台拒絕證據。
+
+五、部署驗收（待做，不假稱完成）
+在正式 Work 排程環境實測同一組利率與GDP題，再新增至少8個異質題（科技、國際事件、天氣/科學、數值/日期等，含預期無對應題），共至少10個題×5平台。分開統計候選發現率、完全匹配率、數值取得率、時效確認率、完整結算率、歷史可用率、各路徑救回率及錯誤匹配率；不得用無對應題稀釋工具故障。建議逐題記錄工具次數和時間。維護者驗收 P3 後才啟用；若有效，可按實測把公開API提升優先級，而非憑文件宣稱穩定。路由、候選數上限、2小時歷史偏差、24小時陳舊門檻是本輪提出的候選工程設定，非既有使用者裁決。未修改正式程式、排程或原規格檔案。

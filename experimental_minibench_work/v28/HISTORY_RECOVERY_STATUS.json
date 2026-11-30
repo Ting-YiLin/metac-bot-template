@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "version": "2.8",
+  "history_recovery": {
+    "Q47090": {"envelope": "RECOVERED_CIPHERTEXT_ONLY", "public_receipt": "RECOVERED", "forecast_values": "NOT_RECOVERED", "private_reason": "NOT_RECOVERED", "research_records": "NOT_FOUND_IN_SCOPED_SOURCES", "official_account_readback": "ACCESS_UNAVAILABLE"},
+    "Q47091": {"envelope": "RECOVERED_MALFORMED_PRESERVED_UNMODIFIED", "public_receipt": "RECOVERED", "forecast_values": "NOT_RECOVERED", "private_reason": "NOT_RECOVERED", "research_records": "NOT_FOUND_IN_SCOPED_SOURCES", "official_account_readback": "ACCESS_UNAVAILABLE", "resubmit": "PROHIBITED"}
+  },
+  "private_repository": {"name": "Ting-YiLin/minibench-v28-private", "visibility": "private", "exists": true, "github_connector_access": "VERIFIED", "work_access": "NOT_VERIFIED", "actions_secrets": "NOT_CONFIGURED_OR_NOT_VERIFIED"},
+  "schedule_id": "6b0d53d2bef88190944d16171d19e17d",
+  "schedule_updated": false,
+  "live_ready": false,
+  "secrets_included": false
+}
