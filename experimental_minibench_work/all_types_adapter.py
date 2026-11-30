@@ -47,6 +47,16 @@ def finite_probability(v):
 
 
 def _numeric_cdf(q, data):
+    if data.get("schema_version") == 3 and "continuous_cdf" in data:
+        if "percentiles" in data:
+            raise ValueError("CDF_AND_PERCENTILES_BOTH_PRESENT")
+        cdf = data.get("continuous_cdf")
+        if data.get("cdf_grid") != cdf_grid(q):
+            raise ValueError("CDF_GRID_MISMATCH")
+        if not isinstance(cdf, list):
+            raise ValueError("CDF_NOT_LIST")
+        _validate_cdf(cdf, q)
+        return [float(x) for x in cdf]
     from forecasting_tools.data_models.numeric_report import NumericDistribution, Percentile
 
     points = data.get("percentiles")
@@ -121,6 +131,20 @@ def _validate_cdf(cdf,q):
         raise ValueError("CDF_BUCKET_TOO_CONCENTRATED")
 
 
+def cdf_grid(q):
+    """Canonical authoritative metadata binding a directly supplied V3 CDF."""
+    name=canonical_type(q)
+    return {
+        "question_type":name,
+        "cdf_size":q.cdf_size,
+        "lower_bound":q.lower_bound.isoformat() if name=="DateQuestion" else q.lower_bound,
+        "upper_bound":q.upper_bound.isoformat() if name=="DateQuestion" else q.upper_bound,
+        "zero_point":getattr(q,"zero_point",None),
+        "open_lower_bound":q.open_lower_bound,
+        "open_upper_bound":q.open_upper_bound,
+    }
+
+
 def make_api_payload(data,q):
     name=canonical_type(q)
     if name not in KINDS:
@@ -163,6 +187,9 @@ def forecast_contract(data):
         if not isinstance(data.get("option_probabilities"),dict):
             raise ValueError("MISSING_OPTION_PROBABILITIES")
     else:
-        if not isinstance(data.get("percentiles"),list):
+        if data.get("schema_version")==3 and "continuous_cdf" in data:
+            if "percentiles" in data or not isinstance(data.get("continuous_cdf"),list):
+                raise ValueError("INVALID_DIRECT_CDF")
+        elif not isinstance(data.get("percentiles"),list):
             raise ValueError("MISSING_PERCENTILES")
     return name

@@ -1,5 +1,9 @@
 # MiniBench 全題型連續自動提交 V2｜2026-11-17
 
+## V2.7 direct deployment supplement
+
+V2.7 is the active specification for ensemble forecasts. Follow `experimental_minibench_work/v27/V27_RUNTIME_SPEC.md` and the unchanged fixed market routes at `experimental_minibench_work/v27/V25_D_MARKET_FIXED_ROUTES.txt`. Keep the refresh, eligibility, encryption, one-post, official forecast readback and private-comment readback rules below. V1/V2 historical envelopes remain readable; newly fused predictions use schema version 3 and author `ENSEMBLE_ARITHMETIC`, with the real A/B/C members recorded. Do not label an ensemble as a single Sol author. A is required; valid completed A/B/C members are equally weighted. B/C failure skips only that member. Numeric/date/discrete blends use the same validated official CDF grid point-by-point. Pure code pushes do not add a new sealed queue entry and therefore must not submit a forecast.
+
 **正式上線已獲使用者 GO（正式授權）**。本版本由使用者核准：全部符合資格的題目依序完成，**不得因子代理呼叫失敗、模型身分未核證而停止**；不需要逐題人工批准。原加密機制維持，私人預測不得發布到公開 GitHub（程式碼平台）。
 
 - 程式庫：`Ting-YiLin/metac-bot-template`。

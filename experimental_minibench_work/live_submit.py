@@ -20,6 +20,7 @@ import requests
 from sealed_queue import unseal
 from minibench_readonly_probe import closing_time,state_is_open
 from all_types_adapter import KINDS, forecast_contract,make_api_payload
+from v27.fusion import validate_v3_contract
 
 QUEUE_DIR=Path("experimental_minibench_work/live_pending")
 RECEIPT=Path("minibench_live_submit_receipt.json")
@@ -40,7 +41,7 @@ def validate_data(data,now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     expected={"scope":"MINIBENCH_WORK_LIVE_V1","tournament":"minibench",
               "mode":"LIVE","source":"work_luna_sol"}
-    if not isinstance(data,dict) or data.get("schema_version") not in (1,2) or any(data.get(k)!=v for k,v in expected.items()):
+    if not isinstance(data,dict) or data.get("schema_version") not in (1,2,3) or any(data.get(k)!=v for k,v in expected.items()):
         raise ValueError("INVALID_LIVE_CONTRACT")
     pid,qid=data.get("post_id"),data.get("question_id")
     if type(pid) is not int or type(qid) is not int or min(pid,qid)<=0:
@@ -70,6 +71,10 @@ def validate_data(data,now=None):
             raise ValueError("FALLBACK_INCONSISTENT_WITH_COMPLETED_SUBAGENT")
         if data["forecast_author"]=="SOL_SUBAGENT" and data["subagent_call_status"]!="COMPLETED":
             raise ValueError("SOL_AUTHOR_WITHOUT_COMPLETED_OUTPUT")
+    if data["schema_version"]==3:
+        validate_v3_contract(data)
+        if data.get("subagent_call_status") not in ("COMPLETED","FAILED","TIMEOUT","UNAVAILABLE","UNKNOWN"):
+            raise ValueError("INVALID_SUBAGENT_STATUS")
     cutoff=utc(data.get("evidence_cutoff_utc"))
     created=utc(data.get("forecast_created_at_utc"))
     if cutoff>created or created>now+dt.timedelta(minutes=2) or now-created>MAX_FORECAST_AGE:
@@ -193,6 +198,13 @@ def process_one(envelope,client,token,now=None,session=requests):
                       forecast_author=data.get("forecast_author","SOL_SUBAGENT_LEGACY"),
                       subagent_call_status=data.get("subagent_call_status","LEGACY_UNREPORTED"),
                       model_attestation=data.get("model_attestation","MODEL_ID_NOT_ATTESTED"))
+        if data.get("schema_version")==3:
+            result["ensemble_members"]=[{
+                "member":x.get("member"),
+                "model_requested":x.get("model_requested"),
+                "model_returned":x.get("model_returned"),
+                "effort_requested":x.get("effort_requested"),
+            } for x in data["ensemble_members"]]
     except Exception as exc:
         result.update(state="REJECTED_INPUT",error_type=type(exc).__name__)
         return result
@@ -259,7 +271,11 @@ def process_one(envelope,client,token,now=None,session=requests):
         result["state"]="FORECAST_UNCONFIRMED_NEVER_AUTO_RETRY"
         return result
     # Mandatory private rationale. One POST only, readback by comment id.
-    final_author = ("controller fallback (Sol unavailable or failed)"
+    if data.get("forecast_author")=="ENSEMBLE_ARITHMETIC":
+        member_names=", ".join(x.get("member", "?")+":"+str(x.get("model_returned") or x.get("model_requested") or "unattested") for x in data["ensemble_members"])
+        final_author="equal-weight arithmetic ensemble ("+member_names+")"
+    else:
+        final_author = ("controller fallback (Sol unavailable or failed)"
                     if data.get("forecast_author")=="CONTROLLER_FALLBACK"
                     else "Sol subagent" if data.get("forecast_author")=="SOL_SUBAGENT"
                     else "legacy workflow final judgment")

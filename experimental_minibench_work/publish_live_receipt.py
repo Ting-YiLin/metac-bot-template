@@ -20,7 +20,7 @@ ALLOWED_ENTRY=("state","question_id","post_id","forecast_type",
                "forecast_post_error_type","error_type","preflight_exact_readback_state",
                "forecast_readback_state","readback_expected_length",
                "deadline_utc","sealed_file","account_competition_admission_verified",
-               "forecast_author","subagent_call_status","model_attestation")
+               "forecast_author","subagent_call_status","model_attestation","ensemble_members")
 
 def redacted_snapshot(doc,run_id):
     if doc.get("raw_forecasts_redacted") is not True or str(doc.get("run_id"))!=str(run_id):
@@ -42,6 +42,14 @@ def redacted_snapshot(doc,run_id):
     for item in status["entries"]:
         if not isinstance(item.get("state"),str) or len(item["state"])>120:
             raise ValueError("INVALID_ENTRY_STATUS")
+        if "ensemble_members" in item:
+            members=item["ensemble_members"]
+            if not isinstance(members,list) or len(members)>3:
+                raise ValueError("INVALID_PUBLIC_ENSEMBLE_MEMBERS")
+            item["ensemble_members"]=[{
+                k:member[k] for k in ("member","model_requested","model_returned","effort_requested")
+                if k in member
+            } for member in members if isinstance(member,dict)]
     return status
 
 def publish(doc,token,run_id,session=requests):

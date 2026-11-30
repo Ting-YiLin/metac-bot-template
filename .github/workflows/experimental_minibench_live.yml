@@ -15,6 +15,7 @@ on:
       - 'experimental_minibench_work/tests/test_live_submit.py'
       - 'experimental_minibench_work/tests/test_sealed_queue.py'
       - 'experimental_minibench_work/live_pending/sealed-*.json'
+      - 'experimental_minibench_work/v27/**'
   workflow_dispatch:
 
 permissions:
