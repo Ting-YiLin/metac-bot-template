@@ -1,22 +1,7 @@
 name: MiniBench Luna Sol SCORING Queue (Independent v1)
 
-on:
-  push:
-    branches: [experiment/work-luna-sol-minibench-20261117]
-    paths:
-      - '.github/workflows/experimental_minibench_live.yml'
-      - 'experimental_minibench_work/live_submit.py'
-      - 'experimental_minibench_work/all_types_adapter.py'
-      - 'experimental_minibench_work/tests/test_all_types_adapter.py'
-      - 'experimental_minibench_work/tests/test_all_types_live.py'
-      - 'experimental_minibench_work/publish_live_receipt.py'
-      - 'experimental_minibench_work/tests/test_publish_live_receipt.py'
-      - 'experimental_minibench_work/sealed_queue.py'
-      - 'experimental_minibench_work/tests/test_live_submit.py'
-      - 'experimental_minibench_work/tests/test_sealed_queue.py'
-      - 'experimental_minibench_work/live_pending/sealed-*.json'
-      - 'experimental_minibench_work/v27/**'
-  workflow_dispatch:
+# Retired when the private V3.1.1 sender took over. The history is retained.
+on: workflow_dispatch
 
 permissions:
   contents: write # needed only to publish redacted receipts to separate state branch
@@ -27,6 +12,7 @@ concurrency:
 
 jobs:
   minibench_scoring:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
